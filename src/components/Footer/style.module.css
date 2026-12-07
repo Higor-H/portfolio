@@ -1,39 +1,61 @@
-.footer{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    padding: 2rem 9%;
-    background: #100E47;
+.footer {
+  padding: 1.5rem clamp(1.1rem, 4.5vw, 4.5rem) 2.6rem;
 }
 
-.footer_text p{
-    font-size: 1.5rem;
+.footerInner {
+  max-width: 1320px;
+  margin: 0 auto;
+  background: #132922;
+  color: #e6f7ef;
+  border: 3px solid #091712;
+  border-radius: 22px;
+  padding: 1.15rem 1.5rem;
+  box-shadow: var(--shadow-hard-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
 }
 
-.footer_icon a{
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    padding: .8rem;
-    background: var(--main-color);
-    border-radius: .8rem;
+.footerBrand {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.85rem;
 }
 
-.footer_icon a i{
-    font-size: 2rem;
-    color: var(--segunda-bg-color);
+.seedBadge {
+  padding: 0.28rem 0.65rem;
+  border-radius: 8px;
+  background: #2d7a4c;
+  color: #ffffff;
+  border: 1.5px solid #95d5b2;
+  font-family: var(--font-pixel);
+  font-size: 0.64rem;
 }
 
-.footer_icon a:hover{
-    background: var(--texto-color);
-    transition: .9s;
-    transform: rotate(360deg);
+.footerBrand p {
+  font-size: 0.9rem;
+  color: #cbe5d8;
 }
 
-@media (max-width: 320px){ 
+.topBusBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.58rem 1rem;
+  border-radius: 12px;
+  border: 2px solid #091712;
+  background: var(--crt-yellow);
+  color: #13251d;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.88rem;
+  box-shadow: 0 3px 0 #091712;
+  transition: transform 0.15s ease;
+}
 
-    .footer_text p {
-        font-size: 1.1rem;
-    }
+.topBusBtn:hover {
+  transform: translateY(-2px);
 }

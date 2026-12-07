@@ -1,0 +1,197 @@
+.dieCut,
+.previewBadge,
+.placedSticker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--st-bg, #ffd23f);
+  color: var(--st-fg, #13251d);
+  border: 4px solid #ffffff;
+  outline: 2.5px solid #162921;
+  box-shadow: 0 5px 0 rgba(19, 37, 29, 0.25), 0 10px 18px rgba(19, 37, 29, 0.18);
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  user-select: none;
+}
+
+.dieCutRound {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  padding: 4px;
+}
+
+.dieCutPill {
+  padding: 0.45rem 0.9rem;
+  border-radius: 12px;
+  font-size: 0.76rem;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.pageCanvasOverlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  overflow: hidden;
+}
+
+.placedSticker {
+  position: absolute;
+  pointer-events: auto;
+  cursor: grab;
+  animation: stickerSlap 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: box-shadow 0.15s ease;
+}
+
+.placedSticker:hover {
+  box-shadow: 0 8px 0 rgba(19, 37, 29, 0.3), 0 16px 26px rgba(19, 37, 29, 0.25);
+}
+
+.dragging {
+  cursor: grabbing;
+  scale: 1.1;
+  z-index: 99;
+}
+
+@keyframes stickerSlap {
+  0% {
+    opacity: 0;
+    scale: 1.65;
+  }
+  100% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+.stickerDrawer {
+  position: fixed;
+  top: 84px;
+  right: clamp(0.75rem, 3vw, 2.5rem);
+  width: min(410px, calc(100vw - 1.5rem));
+  background: var(--bg-paper);
+  border: 3px solid var(--border-ink);
+  border-radius: 20px;
+  box-shadow: var(--shadow-hard-lg), var(--shadow-soft);
+  padding: 1.1rem;
+  z-index: 1200;
+  animation: slideIn 0.22s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.drawerHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.drawerHeader h4 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--ink-strong);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.drawerHeader p {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  margin-top: 0.2rem;
+}
+
+.closeBtn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 2px solid var(--border-ink);
+  background: var(--crt-yellow);
+  color: #13251d;
+  font-size: 1.35rem;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.stickerGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6rem;
+}
+
+.catalogBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.3rem;
+  background: var(--bg-card-alt);
+  border: 2px dashed var(--border-subtle);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+
+.catalogBtn:hover {
+  transform: translateY(-3px);
+  background: var(--sprout-mint);
+}
+
+.catalogBtn .dieCutPill {
+  font-size: 0.58rem;
+  padding: 0.35rem 0.45rem;
+}
+
+.catalogBtn small {
+  font-family: var(--font-pixel);
+  font-size: 0.58rem;
+  color: var(--ink-strong);
+  text-align: center;
+}
+
+.drawerFooter {
+  margin-top: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 2px dashed var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-pixel);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.clearBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.38rem 0.75rem;
+  border-radius: 999px;
+  border: 2px solid var(--border-ink);
+  background: var(--sticker-coral);
+  color: #ffffff;
+  font-family: var(--font-pixel);
+  font-size: 0.68rem;
+  cursor: pointer;
+}
+
+@media (max-width: 480px) {
+  .stickerGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

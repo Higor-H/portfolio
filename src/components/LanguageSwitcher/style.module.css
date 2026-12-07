@@ -1,21 +1,31 @@
 .languageSwitcher {
-    display: flex;
-    gap: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  background: var(--bg-card-alt);
+  border: 2px solid var(--border-ink);
+  border-radius: 10px;
+  padding: 2px;
+  gap: 2px;
 }
 
 .languageSwitcher button {
-    background: transparent;
-    color: var(--texto-color);
-    padding: 0.5rem 1rem;
-    border-radius: 0.5rem;
-    cursor: pointer;
-    transition: background 0.3s ease, color 0.3s ease;
-    border: 1px solid var(--main-color);
+  padding: 0.3rem 0.52rem;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-pixel);
+  font-size: 0.68rem;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
 }
 
-.languageSwitcher button:hover,
-.languageSwitcher button:focus-visible,
+.languageSwitcher button:hover {
+  color: var(--ink-strong);
+}
+
 .languageSwitcher button.active {
-    background: var(--main-color);
-    color: var(--bg-color);
+  background: var(--crt-yellow);
+  color: #13251d;
+  box-shadow: 0 1px 0 #162921;
 }

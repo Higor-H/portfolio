@@ -1,22 +1,45 @@
 {
   "seo": {
-    "description": "I am Higor Milani, a student at ATITUS, Test Automation and QA Engineer, as well as a Full Stack programmer, enthusiast of Cybersecurity, ML/AI, and Big Data."
+    "description": "I am Higor Milani, a Computer Science student at ATITUS, Test Automation and QA Engineer, Full Stack Developer, and enthusiast of Cybersecurity, ML/AI, and Big Data."
+  },
+  "hud": {
+    "solar_power": "98% SOLAR",
+    "biome_day": "Sunlit",
+    "biome_night": "Firefly",
+    "biome_toggle_label": "Toggle between Sunlit Day and Firefly Night mode",
+    "sticker_btn": "Stickers",
+    "sticker_drawer_title": "Solarpunk Sticker Pack",
+    "sticker_drawer_hint": "Click any sticker to slap it onto the page (drag them anywhere afterward!)",
+    "sticker_clear": "Clear stickers",
+    "sticker_count": "{{count}} placed"
   },
   "header": {
-    "home": "Home",
-    "about": "About",
-    "timeline": "Timeline",
-    "portfolio": "Portfolio",
-    "highlights": "Highlights",
+    "home": "Station",
+    "about": "Board",
+    "timeline": "Journey",
+    "portfolio": "Lockers",
+    "highlights": "Broadcast",
     "contact": "Contact"
   },
   "home": {
+    "badge": "SOLAR-OS v2.6 // ONLINE",
+    "sticky_note": "Machines, clean code & nature in harmony 🌱",
     "greeting": "Hello, my name is",
-    "role_intro": "And I work as",
-    "description": "Computer Science student at ATITUS, passionate about technology and software development. I work with QA, test automation, and Full Stack development, while also exploring areas like Big Data, cybersecurity, and artificial intelligence, always integrating different knowledge into my projects.",
-    "download_cv": "Download CV",
-    "curriculum_file" : "Curriculum-Higor_Milani.pdf",
-    "curriculum_name" : "Curriculum - Higor Milani",
+    "role_intro": "Operating systems as",
+    "description": "Computer Science student at ATITUS, passionate about technology and software engineering. I work with QA, test automation, and Full Stack development, while exploring Big Data, cybersecurity, and artificial intelligence — integrating diverse disciplines into every project.",
+    "download_cv": "Download Resume (PDF)",
+    "explore_btn": "Open Project Lockers",
+    "curriculum_file": "Curriculum-Higor_Milani.pdf",
+    "curriculum_name": "Curriculum - Higor Milani",
+    "bot_label": "CRT-BOT UNIT // INTERACTIVE LOW-POLY 3D",
+    "bot_hint": "Drag to orbit the 3D island • Click the terminal buttons!",
+    "bot_btn_mood": "Switch Face",
+    "bot_btn_water": "Water Moss 🌱",
+    "bot_btn_start": "PRESS START",
+    "bot_status_happy": "SYSTEM HAPPY // PHOTOSYNTHESIS 100%",
+    "bot_status_code": "COMPILING IDEAS // ZERO BUGS!",
+    "bot_status_water": "FLORA BLOOMING! +12% OXYGEN",
+    "bot_status_love": "COFFEE + CATS + CODE = PERFECTION",
     "roles": [
       "Full Stack Developer",
       "QA Engineer",
@@ -31,11 +54,16 @@
       "instagram": "Link to Higor Milani's Instagram",
       "linkedin": "Link to Higor Milani's LinkedIn"
     }
-
   },
   "about": {
+    "kicker": "SUNLIT CORKBOARD // BIO & CRAFT",
     "title": "About",
     "span": "Me!",
+    "polaroid_caption": "Higor Milani • Passo Fundo / Brazil",
+    "sticky_loves": "Tech, poetry, art, coffee ☕ & cats 🐱",
+    "sticky_focus": "ATITUS • Computer Science",
+    "specialties_title": "Zine Cards Pinned to the Board (Click to inspect)",
+    "close_modal": "Close note",
     "typed_text": [
       "Team player",
       "Communicative",
@@ -44,88 +72,130 @@
       "Adaptable and flexible",
       "Critical thinking"
     ],
-    "description": "I am Higor Milani, I am {{age}} years old and I study Computer Science at ATITUS. I always try to embrace the different, I like to learn and experience new things, whenever I learn something new I try to implement or do something useful with that knowledge. I love technology, poetry, art, coffee and cats.",
+    "description": "I am Higor Milani, {{age}} years old, studying Computer Science at ATITUS. I always embrace new perspectives and love learning and experiencing new things — whenever I learn something new, I turn it into something practical and meaningful. I love technology, poetry, art, coffee, and cats.",
     "popup_title": "My",
     "popup_span": "Courses",
-    "read_more": "Read more"
+    "read_more": "Read card"
   },
   "timeline": {
+    "kicker": "BIO-CONSOLE // CHRONOLOGICAL LOG",
     "title": "My",
     "span": "Journey!",
-    "subtitle": "Courses, jobs and academic background",
-    "linkedin_text": "See more on my Linkedin:",
+    "subtitle": "Work experience, academic degree, courses, and honors — organized for effortless reading.",
+    "linkedin_text": "See my full background on LinkedIn:",
+    "search_placeholder": "Search Java, Cloud, QA, Google, Security...",
+    "filter_all": "All",
+    "copied_code": "Code copied!",
+    "copy_code": "Copy code",
+    "results_count": "{{count}} records found",
+    "empty_state": "No records match this filter.",
+    "clear_filters": "Reset filters",
     "legend": {
       "education": "Education",
       "work": "Work",
       "course": "Courses",
-      "certification": "Certificates and recognitions"
+      "certification": "Certificates & Honors"
     },
     "tooltip": {
       "validation_code": "Validation code:",
-      "certificate": "Certificate"
+      "certificate": "View Certificate"
     }
   },
   "portfolio": {
+    "kicker": "SOLARPUNK WORKSHOP // LOCKERS #01–#06",
     "title": "My",
     "span": "Projects",
+    "subtitle": "Each workshop locker holds a core branch of my craft. Click any door to open repositories, folders, and zines.",
+    "open_locker": "Open Project",
+    "download_pdf": "Download PDF",
     "items": [
       {
         "img": "design.jpg",
+        "code": "LCK-01",
+        "sticker": "UI/UX & ART",
+        "sticker2": "PDF ZINE",
+        "accent": "yellow",
         "title": "Design",
-        "description": "Design examples made by me.",
+        "description": "Visual identities, graphic compositions, Figma UI prototypes, and custom creative pieces.",
         "url": "/img/Meus_Designs.pdf",
         "download": "Meus Designs"
       },
       {
         "img": "progamacao.jpg",
+        "code": "LCK-02",
+        "sticker": "GITHUB",
+        "sticker2": "JAVA • PYTHON • JS",
+        "accent": "blue",
         "title": "Programming",
-        "description": "My Github profile with projects.",
+        "description": "Full Stack applications, APIs, automation scripts, and software engineering repositories on GitHub.",
         "url": "https://github.com/Higor-H"
       },
       {
         "img": "projetos.jpg",
+        "code": "LCK-03",
+        "sticker": "MULTI-LAB",
+        "sticker2": "SOLUTIONS",
+        "accent": "green",
         "title": "Project Development",
-        "description": "Some projects in various areas.",
+        "description": "Multidisciplinary archive featuring prototypes, applied studies, data experiments, and practical deliverables.",
         "url": "https://drive.google.com/drive/folders/1sGX-tHFoBiXg-cmX9VYfRX8Fc42pSY9A?usp=sharing"
       },
       {
         "img": "artigos.jpg",
+        "code": "LCK-04",
+        "sticker": "WRITING",
+        "sticker2": "RESEARCH",
+        "accent": "coral",
         "title": "Articles",
-        "description": "Some articles and writings on various subjects.",
+        "description": "Technical articles, essays, documentation, and writings exploring computing, science, and society.",
         "url": "https://drive.google.com/drive/folders/1eXaUf3gizhU_h3i712MHS4PV0vgZss87?usp=sharing"
       },
       {
         "img": "testes.jpg",
+        "code": "LCK-05",
+        "sticker": "QA & SPRINT",
+        "sticker2": "REST-ASSURED",
+        "accent": "purple",
         "title": "Testing, Automation and QA",
-        "description": "My journey at Compass UOL.",
+        "description": "Test plans, Agile sprints, Java REST API test automation, and QA documentation hosted on GitLab.",
         "url": "https://gitlab.com/higor_sprints"
       },
       {
         "img": "hardware.jpg",
+        "code": "LCK-06",
+        "sticker": "ARDUINO & C",
+        "sticker2": "MAKER / IOT",
+        "accent": "teal",
         "title": "Arduino and hardware",
-        "description": "My projects with Arduino and C language.",
+        "description": "Electronic circuits, sensors, Arduino microcontrollers, and embedded systems programmed in C.",
         "url": "https://drive.google.com/drive/folders/1gkrOFtNQmk66OhA0RmXxzrv7UQW3wq_w?usp=sharing"
       }
     ]
   },
   "highlights": {
-    "span": "Highlights"
+    "kicker": "BROADCAST DECK // CRT MONITORS",
+    "title": "Featured",
+    "span": "Highlights",
+    "subtitle": "Switch broadcast channels manually or click any screen to inspect full-size highlight snapshots.",
+    "channel": "CH",
+    "auto_on": "Auto ON",
+    "auto_off": "Paused",
+    "zoom_hint": "Click screen to enlarge",
+    "close_zoom": "Close preview"
   },
   "contact": {
+    "kicker": "POSTAL TERMINAL // OPEN SIGNAL",
     "title": "Contact",
     "span": "Me!",
-    "description": "I would be happy to hear from you and discuss collaboration opportunities. Please use the buttons below to contact me via email or access my LinkedIn profile.",
-    "linkedin_btn": "Linkedin",
-    "email_btn": "Email"
+    "description": "I would love to hear from you and chat about software, QA automation, Full Stack projects, or collaboration opportunities. Pick your favorite channel below!",
+    "linkedin_btn": "Connect on LinkedIn",
+    "email_btn": "Send Email",
+    "copy_email": "Copy milanihigor016@gmail.com",
+    "copied_email": "Email copied to clipboard!",
+    "status_tag": "OPEN FOR COLLABORATION & OPPORTUNITIES"
   },
   "footer": {
-    "copyright": "Copyright © 2026. All rights reserved!",
-    "back_to_top": "Back to Home"
-  },
-  "services":  {
-    "frontend": {
-      "title": "Front-end Development",
-      "description": "I work with HTML, CSS, JavaScript..."
-    }
+    "copyright": "Copyright © 2026 Higor Milani • Crafted with Solarpunk aesthetics, machines & nature.",
+    "back_to_top": "Board Sky-Bus to Top"
   }
 }

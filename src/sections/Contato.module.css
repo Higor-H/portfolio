@@ -1,38 +1,156 @@
-.contato{
-    background-image: url('/site-assets/Contato/background.svg');
-    background-position: bottom;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    background-size: cover;
+.contactSection {
+  padding-bottom: 4.5rem;
 }
 
-.contato h2{
-    margin-bottom: 3rem;
+.postalStation {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.02fr 0.98fr;
+  gap: 2.2rem;
+  align-items: center;
+  background: var(--bg-paper);
+  border: 3px solid var(--border-ink);
+  border-radius: 30px;
+  padding: clamp(1.35rem, 3.5vw, 2.5rem);
+  box-shadow: var(--shadow-hard-lg), var(--shadow-soft);
 }
 
-.contato p{
-    font-size: 1.6rem;
-    padding: 50px 17%;
+.leftTape {
+  top: -13px;
+  right: 56px;
+  transform: rotate(3deg);
 }
 
-
-.contato_conteiner{
-    display: flex;
-    align-content: space-around;
-    justify-content: space-evenly;
-    align-items: center;
-    flex-wrap: nowrap;
-    flex-direction: row;
+.stationVisual {
+  position: relative;
+  border-radius: 22px;
+  border: 3px solid var(--border-ink);
+  box-shadow: var(--shadow-hard-md);
 }
 
-.contato_conteiner a{
-    font-size: 2rem;
-    border: 2px solid;
-    padding: 11px 20px;
+.stationVisual img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 19px;
 }
 
-.contato_conteiner a:hover{
-    color: var(--bg-color);
-    background-color: var(--main-color);
-    border-color: var(--main-color);
+.botSticker {
+  position: absolute;
+  top: -16px;
+  left: -14px;
+}
+
+.gearSticker {
+  position: absolute;
+  bottom: -16px;
+  right: -12px;
+}
+
+.stationContent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.openSignal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.34rem 0.78rem;
+  border-radius: 999px;
+  background: var(--sprout-mint);
+  color: #13251d;
+  border: 2px solid var(--border-ink);
+  font-family: var(--font-pixel);
+  font-size: 0.64rem;
+  margin-bottom: 0.85rem;
+}
+
+.signalLed {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #1b8a4b;
+}
+
+.stationContent :global(div) {
+  margin-bottom: 0.9rem;
+}
+
+.contactText {
+  font-size: 1.03rem;
+  line-height: 1.68;
+  color: var(--ink-body);
+  margin-bottom: 1.45rem;
+}
+
+.actionButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  width: 100%;
+  margin-bottom: 0.95rem;
+}
+
+.linkedinBtn,
+.emailBtn {
+  flex: 1;
+  min-width: 190px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.88rem 1.25rem;
+  border-radius: 14px;
+  border: 2.5px solid var(--border-ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.98rem;
+  box-shadow: var(--shadow-hard-md);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.linkedinBtn {
+  background: var(--locker-blue);
+  color: #ffffff;
+}
+
+.emailBtn {
+  background: var(--crt-yellow);
+  color: #13251d;
+}
+
+.linkedinBtn:hover,
+.emailBtn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 var(--border-ink);
+}
+
+.copyStrip {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.65rem 1rem;
+  border-radius: 12px;
+  border: 2px dashed var(--border-ink);
+  background: var(--bg-card-alt);
+  color: var(--ink-strong);
+  font-family: var(--font-pixel);
+  font-size: 0.68rem;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.copyStrip:hover {
+  background: var(--postit-yellow);
+  color: #13251d;
+}
+
+@media (max-width: 920px) {
+  .postalStation {
+    grid-template-columns: 1fr;
+  }
 }
