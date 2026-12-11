@@ -95,11 +95,17 @@
   },
   "about": {
     "kicker": "SUNLIT CORKBOARD // BIO & CRAFT",
+    "masthead_tag": "PERSONAL PORTFOLIO",
+    "sheet_kicker": "// ABOUT ME",
     "title": "About",
     "span": "Me!",
+    "location": "Passo Fundo / Brazil",
     "polaroid_caption": "Higor Milani • Passo Fundo / Brazil",
-    "sticky_loves": "Tech, poetry, art, coffee ☕ & cats 🐱",
+    "sticky_loves": "Tech, poetry, art, coffee & cats",
     "sticky_focus": "ATITUS • Computer Science",
+    "areas_badge": "AREAS OF INTEREST",
+    "areas_subtitle": "Projects, studies, and experiments in the fields that inspire me most.",
+    "view_projects_btn": "View projects",
     "specialties_title": "Zine Cards Pinned to the Board (Click to inspect)",
     "close_modal": "Close note",
     "typed_text": [

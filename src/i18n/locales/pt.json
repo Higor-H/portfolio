@@ -95,11 +95,17 @@
   },
   "about": {
     "kicker": "MURAL DE CORTIÇA // BIOGRAFIA & OFÍCIO",
+    "masthead_tag": "PORTFÓLIO PESSOAL",
+    "sheet_kicker": "// SOBRE MIM",
     "title": "Sobre",
     "span": "mim!",
+    "location": "Passo Fundo / RS",
     "polaroid_caption": "Higor Milani • Passo Fundo / RS",
-    "sticky_loves": "Tecnologia, poesia, arte, café ☕ & gatos 🐱",
+    "sticky_loves": "Tecnologia, poesia, arte, café & gatos",
     "sticky_focus": "ATITUS • Ciência da Computação",
+    "areas_badge": "ÁREAS DE INTERESSE",
+    "areas_subtitle": "Projetos, estudos e experimentos nas áreas que mais me inspiram.",
+    "view_projects_btn": "Ver projetos",
     "specialties_title": "Cartões Pregados no Mural (Clique para ler)",
     "close_modal": "Fechar nota",
     "typed_text": [
