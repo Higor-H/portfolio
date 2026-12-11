@@ -17,6 +17,14 @@ body {
   transition: background-color 0.35s ease, color 0.35s ease;
 }
 
+[data-theme='night'] body {
+  background-image:
+    radial-gradient(ellipse 68% 45% at 72% 18%, rgba(22, 92, 82, 0.24) 0%, transparent 70%),
+    radial-gradient(ellipse 46% 38% at 18% 24%, rgba(16, 78, 68, 0.18) 0%, transparent 72%),
+    linear-gradient(180deg, #061315 0%, #091a1d 38%, #071416 100%);
+  background-size: 100% 100%, 100% 100%, 100% 100%;
+}
+
 *::selection {
   background-color: var(--crt-yellow);
   color: #13251d;

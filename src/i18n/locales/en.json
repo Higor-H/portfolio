@@ -14,21 +14,32 @@
     "sticker_count": "{{count}} placed"
   },
   "header": {
-    "home": "Station",
-    "about": "Board",
-    "timeline": "Journey",
-    "portfolio": "Lockers",
-    "highlights": "Broadcast",
-    "contact": "Contact"
+    "brand_subtitle": "PORTFOLIO • DEV & QA",
+    "home": "Home",
+    "about": "About",
+    "timeline": "Experience",
+    "portfolio": "Projects",
+    "highlights": "Highlights",
+    "contact": "Contact",
+    "available": "Available for opportunities"
   },
   "home": {
-    "badge": "SOLAR-OS v2.6 // ONLINE",
+    "badge": "SOLAR-OS v3.0 // ONLINE",
     "sticky_note": "Machines, clean code & nature in harmony 🌱",
     "greeting": "Hello, my name is",
     "role_intro": "Operating systems as",
     "description": "Computer Science student at ATITUS, passionate about technology and software engineering. I work with QA, test automation, and Full Stack development, while exploring Big Data, cybersecurity, and artificial intelligence — integrating diverse disciplines into every project.",
+    "description_prefix": "",
+    "description_bold1": "Computer Science",
+    "description_mid": " student at ",
+    "description_bold2": "ATITUS",
+    "description_suffix": ", passionate about technology and software engineering. I work with QA, test automation, and Full Stack development, while exploring Big Data, cybersecurity, and artificial intelligence — integrating diverse disciplines into every project.",
+    "view_projects": "View Projects",
     "download_cv": "Download Resume (PDF)",
     "explore_btn": "Open Project Lockers",
+    "station_banner": "SOLAR STATION // DEV • QA • AUTOMATION",
+    "toggle_3d": "Interactive 3D",
+    "toggle_art": "Illustrated Station",
     "curriculum_file": "Curriculum-Higor_Milani.pdf",
     "curriculum_name": "Curriculum - Higor Milani",
     "bot_label": "CRT-BOT UNIT // INTERACTIVE LOW-POLY 3D",
@@ -40,6 +51,28 @@
     "bot_status_code": "COMPILING IDEAS // ZERO BUGS!",
     "bot_status_water": "FLORA BLOOMING! +12% OXYGEN",
     "bot_status_love": "COFFEE + CATS + CODE = PERFECTION",
+    "pillars": [
+      {
+        "icon": "code",
+        "title": "Development",
+        "subtitle": "Full Stack & modern architectures"
+      },
+      {
+        "icon": "shield",
+        "title": "Quality (QA)",
+        "subtitle": "Testing, automation & reliability"
+      },
+      {
+        "icon": "data",
+        "title": "Data & AI",
+        "subtitle": "Big Data, analytics & artificial intelligence"
+      },
+      {
+        "icon": "leaf",
+        "title": "Sustainable Tech",
+        "subtitle": "Efficient solutions in harmony with nature"
+      }
+    ],
     "roles": [
       "Full Stack Developer",
       "QA Engineer",

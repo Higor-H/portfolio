@@ -14,21 +14,32 @@
     "sticker_count": "{{count}} na tela"
   },
   "header": {
-    "home": "Estação",
-    "about": "Mural",
-    "timeline": "Jornada",
-    "portfolio": "Armários",
-    "highlights": "Transmissão",
-    "contact": "Contato"
+    "brand_subtitle": "PORTFÓLIO • DEV & QA",
+    "home": "Início",
+    "about": "Sobre",
+    "timeline": "Experiência",
+    "portfolio": "Projetos",
+    "highlights": "Tecnologias",
+    "contact": "Contato",
+    "available": "Disponível para oportunidades"
   },
   "home": {
-    "badge": "SOLAR-OS v2.6 // ONLINE",
+    "badge": "SOLAR-OS v3.0 // ONLINE",
     "sticky_note": "Máquinas, código & natureza em harmonia 🌱",
     "greeting": "Olá, meu nome é",
     "role_intro": "Operando sistemas como",
     "description": "Estudante de Ciência da Computação na ATITUS, apaixonado por tecnologia e desenvolvimento de software. Atuo com QA, automação de testes e desenvolvimento Full Stack, além de explorar áreas como Big Data, cibersegurança e inteligência artificial, sempre integrando diferentes conhecimentos em meus projetos.",
+    "description_prefix": "Estudante de Ciência da ",
+    "description_bold1": "Computação",
+    "description_mid": " na ",
+    "description_bold2": "ATITUS",
+    "description_suffix": ", apaixonado por tecnologia e desenvolvimento de software. Atuo com QA, automação de testes e desenvolvimento Full Stack, além de explorar áreas como Big Data, cibersegurança e inteligência artificial, sempre integrando diferentes conhecimentos em meus projetos.",
+    "view_projects": "Ver Projetos",
     "download_cv": "Baixar Currículo (PDF)",
     "explore_btn": "Abrir Armários de Projetos",
+    "station_banner": "ESTAÇÃO SOLAR // DEV • QA • AUTOMAÇÃO",
+    "toggle_3d": "Modo 3D Interativo",
+    "toggle_art": "Estação Ilustrada",
     "curriculum_file": "Currículo-Higor_Milani.pdf",
     "curriculum_name": "Currículo - Higor Milani",
     "bot_label": "UNIDADE CRT-BOT // LOW-POLY 3D INTERATIVO",
@@ -40,6 +51,28 @@
     "bot_status_code": "COMPILANDO IDEIAS // ZERO BUGS!",
     "bot_status_water": "FLORA CRESCENDO! +12% OXIGÊNIO",
     "bot_status_love": "CAFÉ + GATOS + CÓDIGO = PERFEIÇÃO",
+    "pillars": [
+      {
+        "icon": "code",
+        "title": "Desenvolvimento",
+        "subtitle": "Full Stack e arquiteturas modernas"
+      },
+      {
+        "icon": "shield",
+        "title": "Qualidade (QA)",
+        "subtitle": "Testes, automação e confiabilidade"
+      },
+      {
+        "icon": "data",
+        "title": "Dados & IA",
+        "subtitle": "Big Data, análise e inteligência artificial"
+      },
+      {
+        "icon": "leaf",
+        "title": "Tecnologia Sustentável",
+        "subtitle": "Soluções eficientes em harmonia com o ambiente"
+      }
+    ],
     "roles": [
       "Full Stack Developer",
       "QA Engineer",

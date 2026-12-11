@@ -3,10 +3,10 @@ import { useTranslation } from 'react-i18next';
 import LanguageSwitcher from '../LanguageSwitcher/index.jsx';
 import styles from './style.module.css';
 
-const NAV_IDS = ['home', 'sobre', 'timeline', 'portfolio', 'destaques', 'contato'];
+const NAV_IDS = ['home', 'portfolio', 'timeline', 'destaques', 'sobre', 'contato'];
 
 const Header = ({
-  theme = 'day',
+  theme = 'night',
   onToggleTheme,
   isStickerOpen = false,
   onToggleStickers,
@@ -16,30 +16,17 @@ const Header = ({
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
   const [scrolled, setScrolled] = useState(false);
-  const [clockText, setClockText] = useState('');
-
-  useEffect(() => {
-    const updateClock = () => {
-      const now = new Date();
-      const hh = String(now.getHours()).padStart(2, '0');
-      const mm = String(now.getMinutes()).padStart(2, '0');
-      setClockText(`${hh}:${mm}`);
-    };
-    updateClock();
-    const timer = setInterval(updateClock, 15000);
-    return () => clearInterval(timer);
-  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
       const y = window.scrollY;
-      setScrolled(y > 32);
+      setScrolled(y > 24);
 
       let current = 'home';
       for (const id of NAV_IDS) {
         const el = document.getElementById(id);
         if (el) {
-          const top = el.offsetTop - 180;
+          const top = el.offsetTop - 190;
           if (y >= top) {
             current = id;
           }
@@ -54,11 +41,11 @@ const Header = ({
   }, []);
 
   const navItems = [
-    { id: 'home', label: t('header.home'), icon: 'bx-terminal' },
-    { id: 'sobre', label: t('header.about'), icon: 'bx-pin' },
-    { id: 'timeline', label: t('header.timeline'), icon: 'bx-git-branch' },
-    { id: 'portfolio', label: t('header.portfolio'), icon: 'bx-cabinet' },
-    { id: 'destaques', label: t('header.highlights'), icon: 'bx-tv' },
+    { id: 'home', label: t('header.home'), icon: 'bx-home-alt-2' },
+    { id: 'portfolio', label: t('header.portfolio'), icon: 'bx-layer' },
+    { id: 'timeline', label: t('header.timeline'), icon: 'bx-briefcase-alt-2' },
+    { id: 'destaques', label: t('header.highlights'), icon: 'bx-code-alt' },
+    { id: 'sobre', label: t('header.about'), icon: 'bx-user' },
     { id: 'contato', label: t('header.contact'), icon: 'bx-envelope' },
   ];
 
@@ -66,14 +53,36 @@ const Header = ({
     <header className={`${styles.headerWrap} ${scrolled ? styles.scrolled : ''}`} id="header">
       <div className={styles.hudBar}>
         <a href="#home" className={styles.brand}>
-          <span className={styles.crtIcon} aria-hidden="true">
-            <span>×‿×</span>
+          <span className={styles.catLogo} aria-hidden="true">
+            <svg viewBox="0 0 44 38" width="36" height="32" fill="none">
+              <path
+                d="M7 14L9 4L16.5 9.5C18.2 9 20.1 8.8 22 8.8C23.9 8.8 25.8 9 27.5 9.5L35 4L37 14C39 16.5 40 19.6 40 23C40 30.2 32.5 34.5 22 34.5C11.5 34.5 4 30.2 4 23C4 19.6 5 16.5 7 14Z"
+                fill="rgba(245, 158, 11, 0.1)"
+                stroke="#fbbf24"
+                strokeWidth="2.4"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M14.5 18.5L19.5 21.5L14.5 24.5"
+                stroke="#fbbf24"
+                strokeWidth="2.3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <line
+                x1="22"
+                y1="24.5"
+                x2="28.5"
+                y2="24.5"
+                stroke="#fbbf24"
+                strokeWidth="2.3"
+                strokeLinecap="round"
+              />
+            </svg>
           </span>
           <div className={styles.brandMeta}>
-            <span className={styles.brandName}>HIGOR.MILANI</span>
-            <span className={styles.pixelStatus}>
-              <i className="bx bxs-sun"></i> {clockText || 'SOLAR'} • {t('hud.solar_power')}
-            </span>
+            <span className={styles.brandName}>HIGOR MILANI</span>
+            <span className={styles.brandSub}>{t('header.brand_subtitle')}</span>
           </div>
         </a>
 
@@ -92,31 +101,33 @@ const Header = ({
         </nav>
 
         <div className={styles.controls}>
+          <a href="#contato" className={styles.availPill}>
+            <span className={styles.availDot} aria-hidden="true" />
+            <span>{t('header.available')}</span>
+          </a>
+
           <button
             type="button"
             onClick={onToggleStickers}
-            className={`${styles.toolBtn} ${styles.stickerTrigger} ${isStickerOpen ? styles.toolActive : ''}`}
+            className={`${styles.iconBtn} ${isStickerOpen ? styles.toolActive : ''}`}
+            aria-label={t('hud.sticker_drawer_title')}
             title={t('hud.sticker_drawer_title')}
           >
             <i className="bx bxs-sticker"></i>
-            <span className={styles.btnLabel}>{t('hud.sticker_btn')}</span>
             {stickerCount > 0 && <b className={styles.countBadge}>{stickerCount}</b>}
           </button>
+
+          <LanguageSwitcher />
 
           <button
             type="button"
             onClick={onToggleTheme}
-            className={styles.toolBtn}
+            className={styles.themeBtn}
             aria-label={t('hud.biome_toggle_label')}
             title={t('hud.biome_toggle_label')}
           >
-            <i className={theme === 'night' ? 'bx bxs-moon' : 'bx bxs-sun'}></i>
-            <span className={styles.btnLabel}>
-              {theme === 'night' ? t('hud.biome_night') : t('hud.biome_day')}
-            </span>
+            <i className={theme === 'night' ? 'bx bx-sun' : 'bx bx-moon'}></i>
           </button>
-
-          <LanguageSwitcher />
 
           <button
             type="button"

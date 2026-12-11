@@ -12,9 +12,9 @@ import Footer from '../components/Footer';
 const Portfolio = () => {
   const [theme, setTheme] = useState(() => {
     try {
-      return localStorage.getItem('spTheme') || 'day';
+      return localStorage.getItem('spThemeV3') || 'night';
     } catch {
-      return 'day';
+      return 'night';
     }
   });
 
@@ -24,7 +24,7 @@ const Portfolio = () => {
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
     try {
-      localStorage.setItem('spTheme', theme);
+      localStorage.setItem('spThemeV3', theme);
     } catch {
       // Ignore storage errors
     }

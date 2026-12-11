@@ -1,11 +1,16 @@
 .languageSwitcher {
   display: inline-flex;
   align-items: center;
-  background: var(--bg-card-alt);
-  border: 2px solid var(--border-ink);
+  background: rgba(12, 32, 35, 0.82);
+  border: 1px solid rgba(94, 234, 212, 0.22);
   border-radius: 10px;
   padding: 2px;
   gap: 2px;
+}
+
+[data-theme='day'] .languageSwitcher {
+  background: var(--bg-card-alt);
+  border: 2px solid var(--border-ink);
 }
 
 .languageSwitcher button {
