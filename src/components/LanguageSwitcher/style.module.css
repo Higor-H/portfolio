@@ -1,26 +1,21 @@
 .languageSwitcher {
   display: inline-flex;
   align-items: center;
-  background: rgba(12, 32, 35, 0.82);
-  border: 1px solid rgba(94, 234, 212, 0.22);
-  border-radius: 10px;
+  background: var(--bg-card-alt);
+  border: 1px solid var(--border-ink);
+  border-radius: 7px;
   padding: 2px;
   gap: 2px;
 }
 
-[data-theme='day'] .languageSwitcher {
-  background: var(--bg-card-alt);
-  border: 2px solid var(--border-ink);
-}
-
 .languageSwitcher button {
-  padding: 0.3rem 0.52rem;
+  padding: 0.28rem 0.5rem;
   border: none;
-  border-radius: 7px;
+  border-radius: 5px;
   background: transparent;
   color: var(--ink-muted);
   font-family: var(--font-pixel);
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   cursor: pointer;
   transition: background 0.16s ease, color 0.16s ease;
 }
@@ -30,7 +25,6 @@
 }
 
 .languageSwitcher button.active {
-  background: var(--crt-yellow);
-  color: #13251d;
-  box-shadow: 0 1px 0 #162921;
+  background: #d95729;
+  color: #f7f3eb;
 }

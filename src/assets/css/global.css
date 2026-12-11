@@ -7,10 +7,12 @@ body {
   font-family: var(--font-body);
   background-color: var(--bg-color);
   background-image:
-    radial-gradient(var(--halftone-dot) 1.25px, transparent 1.25px),
-    linear-gradient(180deg, var(--bg-sky-top) 0%, var(--bg-sky-mid) 26%, var(--bg-color) 62%, var(--bg-color) 100%);
-  background-size: 18px 18px, 100% 100%;
-  background-attachment: scroll, fixed;
+    radial-gradient(rgba(28, 25, 23, 0.055) 1px, transparent 1px),
+    radial-gradient(rgba(255, 255, 255, 0.25) 1.1px, transparent 1.1px),
+    linear-gradient(180deg, var(--bg-sky-top) 0%, var(--bg-sky-mid) 50%, var(--bg-color) 100%);
+  background-size: 14px 14px, 19px 19px, 100% 100%;
+  background-position: 0 0, 7px 9px, 0 0;
+  background-attachment: scroll, scroll, fixed;
   color: var(--ink-body);
   line-height: 1.6;
   overflow-x: hidden;
@@ -18,16 +20,18 @@ body {
 }
 
 [data-theme='night'] body {
+  background-color: #191b1c;
   background-image:
-    radial-gradient(ellipse 68% 45% at 72% 18%, rgba(22, 92, 82, 0.24) 0%, transparent 70%),
-    radial-gradient(ellipse 46% 38% at 18% 24%, rgba(16, 78, 68, 0.18) 0%, transparent 72%),
-    linear-gradient(180deg, #061315 0%, #091a1d 38%, #071416 100%);
-  background-size: 100% 100%, 100% 100%, 100% 100%;
+    radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    radial-gradient(rgba(0, 0, 0, 0.3) 1.2px, transparent 1.2px),
+    radial-gradient(ellipse 75% 50% at 50% 10%, #232627 0%, #17191a 100%);
+  background-size: 14px 14px, 19px 19px, 100% 100%;
+  background-position: 0 0, 7px 9px, 0 0;
 }
 
 *::selection {
-  background-color: var(--crt-yellow);
-  color: #13251d;
+  background-color: #d95729;
+  color: #f7f3eb;
 }
 
 main {
@@ -37,51 +41,26 @@ main {
 
 section {
   position: relative;
-  padding: 5.5rem clamp(1.1rem, 4.5vw, 4.5rem);
-  max-width: 1360px;
+  padding: 4.5rem clamp(1.1rem, 4.5vw, 4.5rem);
+  max-width: 1380px;
   margin: 0 auto;
 }
 
-/* Reusable Solarpunk Die-Cut Sticker Style */
-.sp-sticker {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  background: #ffffff;
-  color: #13251d;
-  padding: 0.35rem 0.75rem;
-  border-radius: 999px;
-  border: 3px solid #ffffff;
-  outline: 2px solid #162921;
-  box-shadow: var(--shadow-sticker);
-  font-family: var(--font-pixel);
-  font-size: 0.72rem;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  user-select: none;
-  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.sp-sticker:hover {
-  transform: scale(1.07) rotate(-2deg);
-}
-
-/* Masking Tape Accent */
+/* Burnt-Orange Torn Masking Tape Accent */
 .sp-tape {
   position: absolute;
   width: 86px;
-  height: 24px;
-  background: var(--tape-yellow);
-  border-left: 2px dashed rgba(0, 0, 0, 0.14);
-  border-right: 2px dashed rgba(0, 0, 0, 0.14);
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+  height: 22px;
+  background: rgba(217, 87, 41, 0.9);
+  clip-path: polygon(3% 4%, 97% 0%, 100% 45%, 96% 96%, 4% 100%, 0% 52%);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28);
   pointer-events: none;
   z-index: 4;
 }
 
 /* Typed.js Cursor */
 .typed-cursor {
-  color: var(--crt-yellow);
+  color: #fbbf24;
   font-family: var(--font-crt);
   font-weight: 700;
   margin-left: 2px;
@@ -89,27 +68,26 @@ section {
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 12px;
-  height: 12px;
+  width: 11px;
+  height: 11px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg-card-alt);
-  border-left: 2px solid var(--border-ink);
+  background: #141617;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--moss-green);
-  border: 2px solid var(--border-ink);
+  background: #44403c;
+  border: 2px solid #141617;
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--crt-yellow);
+  background: #d95729;
 }
 
 @media (max-width: 768px) {
   section {
-    padding: 4rem 1rem;
+    padding: 3.4rem 1rem;
   }
 }

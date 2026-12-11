@@ -1,31 +1,35 @@
-/* Inspired by Ref #1: Cobalt Blue Industrial Metal Lockers with Stickers & Tape */
+/* Vintage Archive Dossier Project Cards on Cream & Kraft Paper */
 .lockerDoor {
   position: relative;
-  background: linear-gradient(165deg, #216896 0%, #174e73 100%);
-  color: #f6fbff;
-  border: 3px solid #0e2738;
-  border-radius: 20px;
-  padding: 1.15rem 1.2rem 1.25rem;
-  box-shadow: 6px 6px 0 #0e2738, 0 16px 30px rgba(14, 39, 56, 0.2);
+  background-color: var(--paper-cream);
+  background-image: radial-gradient(rgba(90, 72, 48, 0.075) 1px, transparent 1px);
+  background-size: 12px 12px;
+  color: var(--paper-ink);
+  border-radius: 3px;
+  padding: 1.2rem 1.25rem 1.3rem;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.42);
   display: flex;
   flex-direction: column;
-  gap: 0.95rem;
-  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
+  gap: 0.9rem;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+}
+
+.lockerDoor:nth-child(even) {
+  background-color: #e6d5b7;
 }
 
 .lockerDoor:hover {
-  transform: translate(-4px, -5px);
-  box-shadow: 10px 11px 0 #0e2738, 0 22px 36px rgba(14, 39, 56, 0.28);
+  transform: translateY(-5px);
+  box-shadow: 0 22px 42px rgba(0, 0, 0, 0.55);
 }
 
 .hinge {
   position: absolute;
-  right: -6px;
-  width: 8px;
-  height: 28px;
-  background: #cbd5e1;
-  border: 2px solid #0e2738;
-  border-radius: 3px;
+  right: -4px;
+  width: 6px;
+  height: 24px;
+  background: #44403c;
+  border-radius: 2px;
 }
 
 .hingeTop {
@@ -44,103 +48,98 @@
 }
 
 .numberPlate {
-  background: #10354f;
-  color: #bae6fd;
-  border: 2px solid #0b2233;
-  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45);
-  padding: 0.24rem 0.65rem;
-  border-radius: 6px;
+  background: #1f1d1b;
+  color: #e4cfa9;
+  padding: 0.22rem 0.62rem;
+  border-radius: 3px;
   font-family: var(--font-pixel);
-  font-size: 0.66rem;
-  letter-spacing: 0.05em;
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
 }
 
 .louvers {
   flex: 1;
-  max-width: 150px;
+  max-width: 140px;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
 }
 
 .louvers span {
   display: block;
-  height: 6px;
-  border-radius: 3px;
-  background: linear-gradient(180deg, #3282b5 0%, #0d3149 100%);
-  border: 1px solid #0b2233;
-  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.35);
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(28, 25, 23, 0.2);
 }
 
 .windowFrame {
   position: relative;
-  border-radius: 14px;
-  border: 3px solid #0b2233;
+  border-radius: 3px;
+  padding: 4px;
+  background: #f7f3eb;
+  border: 1.5px solid #292524;
   overflow: visible;
-  background: #0d2638;
 }
 
 .windowFrame img {
   width: 100%;
   height: 190px;
   object-fit: cover;
-  border-radius: 11px;
+  border-radius: 2px;
   transition: filter 0.2s ease;
 }
 
 .lockerDoor:hover .windowFrame img {
-  filter: contrast(1.06) brightness(1.04);
+  filter: contrast(1.05) brightness(1.03);
 }
 
-/* Die-cut Stickers slapped onto the Locker Door */
+/* Torn Paper Tape & Stamp Labels on Photo Frame */
 .stickerPrimary,
 .stickerSecondary {
   position: absolute;
-  padding: 0.32rem 0.68rem;
-  border: 3px solid #ffffff;
-  outline: 2px solid #0e2738;
-  border-radius: 10px;
+  padding: 0.28rem 0.72rem;
   font-family: var(--font-pixel);
-  font-size: 0.62rem;
+  font-size: 0.6rem;
   font-weight: 700;
-  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
   z-index: 3;
+  clip-path: polygon(2% 0%, 98% 4%, 100% 52%, 97% 98%, 1% 96%, 0% 48%);
 }
 
 .stickerPrimary {
   top: -10px;
   left: 10px;
-  background: var(--crt-yellow);
-  color: #13251d;
-  transform: rotate(-4deg);
+  background: #d95729;
+  color: #f7f3eb;
+  transform: rotate(-3deg);
 }
 
 .stickerSecondary {
-  bottom: -11px;
+  bottom: -10px;
   right: 12px;
-  background: #ef5b38;
-  color: #ffffff;
-  transform: rotate(3deg);
+  background: #1f1d1b;
+  color: #eee6d5;
+  transform: rotate(2.5deg);
 }
 
 .accent_green .stickerSecondary {
-  background: #4fb477;
-  color: #0b2218;
+  background: var(--paper-sage);
+  color: #1c1917;
 }
 
 .accent_purple .stickerSecondary {
-  background: #7c5dfa;
-  color: #ffffff;
+  background: #44403c;
+  color: #f7f3eb;
 }
 
 .accent_teal .stickerSecondary {
-  background: #39d2d8;
-  color: #0b2226;
+  background: var(--paper-sage);
+  color: #1c1917;
 }
 
 .accent_blue .stickerPrimary {
-  background: #a8fff0;
-  color: #0b2226;
+  background: #1f1d1b;
+  color: #e4cfa9;
 }
 
 .lockerBody {
@@ -152,16 +151,16 @@
 
 .lockerBody h3 {
   font-family: var(--font-display);
-  font-size: 1.28rem;
+  font-size: 1.24rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--paper-ink);
   margin-bottom: 0.4rem;
 }
 
 .lockerBody p {
-  font-size: 0.93rem;
+  font-size: 0.92rem;
   line-height: 1.56;
-  color: #d8eefc;
+  color: var(--paper-ink-body);
   flex: 1;
   margin-bottom: 1rem;
 }
@@ -172,16 +171,15 @@
   justify-content: space-between;
   gap: 0.75rem;
   padding-top: 0.75rem;
-  border-top: 2px dashed rgba(186, 230, 253, 0.26);
+  border-top: 1px dashed rgba(28, 25, 23, 0.22);
 }
 
 .rotaryLock {
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #64748b, #1e293b);
-  border: 2.5px solid #0b2233;
-  box-shadow: 0 3px 0 #0b2233;
+  background: radial-gradient(circle at 35% 35%, #78716c, #292524);
+  border: 1.5px solid #1c1917;
   flex-shrink: 0;
 }
 
@@ -191,19 +189,19 @@
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  padding: 0.65rem 1rem;
-  border-radius: 12px;
-  border: 2.5px solid #0e2738;
-  background: var(--crt-yellow);
-  color: #13251d;
+  padding: 0.62rem 1rem;
+  border-radius: 4px;
+  border: 1.5px solid #1c1917;
+  background: #d95729;
+  color: #f7f3eb;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 0.92rem;
-  box-shadow: 0 4px 0 #0e2738;
+  font-size: 0.9rem;
+  box-shadow: 3px 3px 0 #1c1917;
   transition: transform 0.14s ease, background 0.14s ease;
 }
 
 .openBtn:hover {
-  background: #ffe066;
-  transform: translateY(-2px);
+  background: #1f1d1b;
+  transform: translate(-1px, -2px);
 }

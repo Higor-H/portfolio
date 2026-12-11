@@ -53,32 +53,9 @@ const Header = ({
     <header className={`${styles.headerWrap} ${scrolled ? styles.scrolled : ''}`} id="header">
       <div className={styles.hudBar}>
         <a href="#home" className={styles.brand}>
-          <span className={styles.catLogo} aria-hidden="true">
-            <svg viewBox="0 0 44 38" width="36" height="32" fill="none">
-              <path
-                d="M7 14L9 4L16.5 9.5C18.2 9 20.1 8.8 22 8.8C23.9 8.8 25.8 9 27.5 9.5L35 4L37 14C39 16.5 40 19.6 40 23C40 30.2 32.5 34.5 22 34.5C11.5 34.5 4 30.2 4 23C4 19.6 5 16.5 7 14Z"
-                fill="rgba(245, 158, 11, 0.1)"
-                stroke="#fbbf24"
-                strokeWidth="2.4"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M14.5 18.5L19.5 21.5L14.5 24.5"
-                stroke="#fbbf24"
-                strokeWidth="2.3"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <line
-                x1="22"
-                y1="24.5"
-                x2="28.5"
-                y2="24.5"
-                stroke="#fbbf24"
-                strokeWidth="2.3"
-                strokeLinecap="round"
-              />
-            </svg>
+          <span className={styles.archiveBrandMark} aria-hidden="true">
+            <span className={styles.hmScript}>HM/</span>
+            <span className={styles.archiveOval}>ARCHIVE</span>
           </span>
           <div className={styles.brandMeta}>
             <span className={styles.brandName}>HIGOR MILANI</span>

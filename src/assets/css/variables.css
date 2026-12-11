@@ -7,95 +7,107 @@
   --font-hand: 'Caveat', cursive;
   --font-marker: 'Permanent Marker', 'Caveat', cursive;
 
-  /* Solarpunk Sunlit Daylight Palette */
-  --bg-sky-top: #cbeee6;
-  --bg-sky-mid: #e9f5e8;
-  --bg-color: #f5f0de;
-  --bg-paper: #fffdf6;
-  --bg-card: #ffffff;
-  --bg-card-alt: #f3eedb;
-  --bg-glass: rgba(255, 253, 246, 0.86);
+  /* Shared Vintage Paper & Editorial Ink Tokens */
+  --paper-cream: #eee6d5;
+  --paper-cream-light: #f3ecdd;
+  --paper-kraft: #e4cfa9;
+  --paper-kraft-deep: #c19263;
+  --paper-sage: #ced7ca;
+  --paper-rose: #dc9ba3;
+  --paper-ink: #1c1917;
+  --paper-ink-body: #3a352f;
+  --paper-ink-muted: #5c564e;
+  --accent-orange: #d95729;
+  --accent-orange-bright: #ea6a3a;
+  --accent-amber: #e59a24;
+  --accent-sage-deep: #3d6b56;
 
-  /* Signature Hardware & Botanical Accents */
-  --crt-yellow: #f5b700;
-  --crt-yellow-bright: #ffd23f;
-  --crt-yellow-deep: #c98a00;
-  --main-color: #f5b700;
+  /* Light Mode: Warm Stone / Linen Desk */
+  --bg-sky-top: #e2d9c6;
+  --bg-sky-mid: #e8e0cf;
+  --bg-color: #dfd6c3;
+  --bg-paper: #f5efe2;
+  --bg-card: #eee6d5;
+  --bg-card-alt: #e4d8c1;
+  --bg-glass: rgba(242, 235, 220, 0.92);
 
-  --moss-deep: #1e5638;
-  --moss-green: #2d7a4c;
-  --leaf-green: #4fb477;
-  --sprout-mint: #b7efc5;
+  --crt-yellow: #d95729;
+  --crt-yellow-bright: #c2491f;
+  --crt-yellow-deep: #9f3915;
+  --main-color: #d95729;
 
-  --locker-blue: #1d5f8a;
-  --locker-blue-dark: #123f5e;
-  --locker-blue-light: #3080b5;
-  --aqua-glow: #39d2d8;
+  --moss-deep: #244032;
+  --moss-green: #3d6b56;
+  --leaf-green: #4e8068;
+  --sprout-mint: #ced7ca;
 
-  --cork-surface: #cc9b68;
-  --cork-dark: #a67444;
-  --wood-frame: #4f2b19;
-  --wallpaper-sage: #4a8d7a;
+  --locker-blue: #272522;
+  --locker-blue-dark: #1c1a18;
+  --locker-blue-light: #44403c;
+  --aqua-glow: #d95729;
 
-  /* Stickers & Tape */
-  --sticker-coral: #ef5b38;
-  --sticker-pink: #f46da6;
-  --sticker-purple: #6b4ce6;
-  --sticker-lime: #7bd63c;
-  --tape-yellow: rgba(250, 224, 98, 0.88);
-  --tape-green: rgba(132, 225, 167, 0.85);
-  --postit-yellow: #fff07c;
-  --postit-pink: #ffc2d1;
-  --postit-mint: #c7f9cc;
+  --cork-surface: #e4cfa9;
+  --cork-dark: #c19263;
+  --wood-frame: #44403c;
+  --wallpaper-sage: #ced7ca;
 
-  /* Typography & Borders */
-  --ink-strong: #13251d;
-  --ink-body: #294136;
-  --ink-muted: #567064;
-  --ink-on-dark: #f8fcf9;
+  --sticker-coral: #d95729;
+  --sticker-pink: #dc9ba3;
+  --sticker-purple: #57534e;
+  --sticker-lime: #6c8376;
+  --tape-yellow: rgba(217, 87, 41, 0.88);
+  --tape-green: rgba(108, 131, 118, 0.85);
+  --postit-yellow: #e4cfa9;
+  --postit-pink: #dc9ba3;
+  --postit-mint: #ced7ca;
 
-  --border-ink: #162921;
-  --border-subtle: rgba(22, 41, 33, 0.16);
-  --halftone-dot: rgba(22, 41, 33, 0.065);
-  --sunbeam-overlay: rgba(255, 244, 198, 0.42);
+  --ink-strong: #1c1917;
+  --ink-body: #3a352f;
+  --ink-muted: #665f55;
+  --ink-on-dark: #f5efe2;
 
-  /* Tactile Shadows */
-  --shadow-hard-sm: 3px 3px 0 #162921;
-  --shadow-hard-md: 5px 5px 0 #162921;
-  --shadow-hard-lg: 8px 8px 0 #162921;
-  --shadow-sticker: 0 4px 0 rgba(20, 35, 28, 0.25), 0 10px 20px rgba(20, 35, 28, 0.14);
-  --shadow-soft: 0 16px 40px rgba(19, 37, 29, 0.1);
+  --border-ink: rgba(28, 25, 23, 0.22);
+  --border-subtle: rgba(28, 25, 23, 0.14);
+  --halftone-dot: rgba(28, 25, 23, 0.06);
+  --sunbeam-overlay: rgba(217, 87, 41, 0.08);
+
+  --shadow-hard-sm: 0 6px 14px rgba(0, 0, 0, 0.14);
+  --shadow-hard-md: 0 12px 26px rgba(0, 0, 0, 0.18);
+  --shadow-hard-lg: 0 20px 42px rgba(0, 0, 0, 0.22);
+  --shadow-sticker: 0 6px 14px rgba(0, 0, 0, 0.25);
+  --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.14);
 }
 
+/* Default Theme: Matte Charcoal Editorial Archive Desk */
 [data-theme='night'] {
-  --bg-sky-top: #061315;
-  --bg-sky-mid: #091a1d;
-  --bg-color: #081719;
-  --bg-paper: #0d2124;
-  --bg-card: #10282c;
-  --bg-card-alt: #0b1c1f;
-  --bg-glass: rgba(9, 25, 28, 0.82);
+  --bg-sky-top: #1a1c1d;
+  --bg-sky-mid: #181a1b;
+  --bg-color: #191b1c;
+  --bg-paper: #eee6d5;
+  --bg-card: #222526;
+  --bg-card-alt: #25282a;
+  --bg-glass: rgba(25, 27, 28, 0.92);
 
-  --crt-yellow: #f59e0b;
-  --crt-yellow-bright: #fbbf24;
-  --crt-yellow-deep: #d97706;
-  --main-color: #f59e0b;
+  --crt-yellow: #d95729;
+  --crt-yellow-bright: #ea6a3a;
+  --crt-yellow-deep: #b94118;
+  --main-color: #d95729;
 
-  --leaf-green: #34d399;
-  --moss-green: #10b981;
-  --sprout-mint: rgba(52, 211, 153, 0.14);
+  --leaf-green: #6c8376;
+  --moss-green: #3d6b56;
+  --sprout-mint: rgba(206, 215, 202, 0.18);
 
-  --ink-strong: #f4fbf8;
-  --ink-body: #c6dbd3;
-  --ink-muted: #7fa398;
+  --ink-strong: #f2ece0;
+  --ink-body: #cfc7b8;
+  --ink-muted: #9c9588;
 
-  --border-ink: rgba(74, 222, 128, 0.22);
-  --border-subtle: rgba(148, 226, 205, 0.14);
-  --halftone-dot: rgba(74, 222, 128, 0.03);
-  --sunbeam-overlay: rgba(52, 211, 153, 0.08);
+  --border-ink: rgba(235, 227, 210, 0.18);
+  --border-subtle: rgba(235, 227, 210, 0.12);
+  --halftone-dot: rgba(255, 255, 255, 0.035);
+  --sunbeam-overlay: rgba(217, 87, 41, 0.08);
 
-  --shadow-hard-sm: 0 2px 10px rgba(0, 0, 0, 0.32);
-  --shadow-hard-md: 0 8px 24px rgba(0, 0, 0, 0.4);
-  --shadow-hard-lg: 0 16px 42px rgba(0, 0, 0, 0.5);
-  --shadow-soft: 0 18px 44px rgba(0, 0, 0, 0.42);
+  --shadow-hard-sm: 0 8px 18px rgba(0, 0, 0, 0.36);
+  --shadow-hard-md: 0 14px 30px rgba(0, 0, 0, 0.44);
+  --shadow-hard-lg: 0 22px 48px rgba(0, 0, 0, 0.55);
+  --shadow-soft: 0 20px 44px rgba(0, 0, 0, 0.48);
 }
