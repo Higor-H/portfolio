@@ -102,7 +102,9 @@ function Timeline() {
             alt="Solarpunk Voxel Bio-Aquarium Console"
             loading="lazy"
           />
-          <DieCutSticker id="aqua-fish" rotate={-8} className={styles.fishSticker} />
+          <DieCutSticker id="databricks" size="sm" rotate={6} className={styles.databricksSticker} />
+          <DieCutSticker id="postgres" size="sm" rotate={-7} className={styles.postgresSticker} />
+          <DieCutSticker id="aqua-fish" size="sm" rotate={-8} className={styles.fishSticker} />
         </div>
 
         <div className={styles.consoleControls}>

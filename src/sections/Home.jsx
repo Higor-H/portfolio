@@ -2,7 +2,10 @@ import { useEffect, useRef, useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import Typed from 'typed.js';
 import SolarpunkScene from '../components/SolarpunkScene';
+import { DieCutSticker, TECH_STICKER_IDS } from '../components/StickerSystem';
 import styles from './Home.module.css';
+
+const TECH_ROTATIONS = [-5, 4, -3, 6, -4, 3, -6, 4, -3, 5, -4, 3];
 
 const PILLAR_ICONS = {
   code: 'bx bx-code-alt',
@@ -11,7 +14,7 @@ const PILLAR_ICONS = {
   leaf: 'bx bx-leaf',
 };
 
-const Home = ({ theme = 'night' }) => {
+const Home = ({ theme = 'night', onSlapSticker, onOpenStickers }) => {
   const { t, i18n } = useTranslation();
   const typedRef = useRef(null);
 
@@ -233,6 +236,24 @@ const Home = ({ theme = 'night' }) => {
           </div>
 
           <div className={styles.visualStage}>
+            <div className={styles.stageDecalTopLeft}>
+              <DieCutSticker
+                id="hello-higor"
+                size="md"
+                rotate={-8}
+                interactive
+                onClick={() => onSlapSticker && onSlapSticker('hello-higor')}
+              />
+            </div>
+            <div className={styles.stageDecalRight}>
+              <DieCutSticker
+                id="bang-bang"
+                size="sm"
+                rotate={11}
+                interactive
+                onClick={() => onSlapSticker && onSlapSticker('bang-bang')}
+              />
+            </div>
             <div className={styles.threeWrap}>
               <SolarpunkScene
                 moodIndex={moodIndex}
@@ -284,6 +305,35 @@ const Home = ({ theme = 'night' }) => {
           ))}
         </div>
       )}
+
+      {/* Tech Stack Street-Graffiti Sticker Wall */}
+      <div className={styles.techStickerWall}>
+        <div className={styles.wallHeader}>
+          <span className={styles.wallTitle}>
+            <i className="bx bxs-sticker" aria-hidden="true"></i>
+            {t('home.tech_stickers_title')}
+          </span>
+          {onOpenStickers && (
+            <button type="button" onClick={onOpenStickers} className={styles.openPackBtn}>
+              <i className="bx bx-collection" aria-hidden="true"></i>
+              <span>{t('home.open_sticker_pack')}</span>
+            </button>
+          )}
+        </div>
+
+        <div className={styles.stickerStrip}>
+          {TECH_STICKER_IDS.map((id, idx) => (
+            <DieCutSticker
+              key={id}
+              id={id}
+              size="sm"
+              rotate={TECH_ROTATIONS[idx % TECH_ROTATIONS.length]}
+              interactive
+              onClick={() => onSlapSticker && onSlapSticker(id)}
+            />
+          ))}
+        </div>
+      </div>
     </section>
   );
 };

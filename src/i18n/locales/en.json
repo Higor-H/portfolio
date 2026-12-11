@@ -8,10 +8,13 @@
     "biome_night": "Firefly",
     "biome_toggle_label": "Toggle between Sunlit Day and Firefly Night mode",
     "sticker_btn": "Stickers",
-    "sticker_drawer_title": "Solarpunk Sticker Pack",
-    "sticker_drawer_hint": "Click any sticker to slap it onto the page (drag them anywhere afterward!)",
+    "sticker_drawer_title": "Tech & Street Sticker Pack",
+    "sticker_drawer_hint": "Click any sticker to slap it onto the page (drag to move, double-click to remove)",
     "sticker_clear": "Clear stickers",
-    "sticker_count": "{{count}} placed"
+    "sticker_count": "{{count}} placed",
+    "tab_tech": "Tech Stack",
+    "tab_street": "Street & Art",
+    "tab_all": "All"
   },
   "header": {
     "brand_subtitle": "PORTFOLIO • DEV & QA",
@@ -38,6 +41,8 @@
     "download_cv": "Download Resume (PDF)",
     "explore_btn": "Open Project Lockers",
     "station_banner": "SOLAR STATION // DEV • QA • AUTOMATION",
+    "tech_stickers_title": "TECH STACK STICKERS // CLICK TO SLAP ON SCREEN",
+    "open_sticker_pack": "Open Sticker Pack",
     "toggle_3d": "Interactive 3D",
     "toggle_art": "Illustrated Station",
     "curriculum_file": "Curriculum-Higor_Milani.pdf",

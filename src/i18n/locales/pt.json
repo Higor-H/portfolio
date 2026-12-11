@@ -8,10 +8,13 @@
     "biome_night": "Vagalume",
     "biome_toggle_label": "Alternar entre modo Dia Solar e Noite Bio-Luminescente",
     "sticker_btn": "Adesivos",
-    "sticker_drawer_title": "Cartela de Adesivos Solarpunk",
-    "sticker_drawer_hint": "Clique em um adesivo para colar na tela (você pode arrastá-los depois!)",
+    "sticker_drawer_title": "Cartela de Adesivos Tech & Street",
+    "sticker_drawer_hint": "Clique em um adesivo para colar na tela (arraste para mover ou dê duplo clique para remover)",
     "sticker_clear": "Limpar colados",
-    "sticker_count": "{{count}} na tela"
+    "sticker_count": "{{count}} na tela",
+    "tab_tech": "Tech Stack",
+    "tab_street": "Street & Arte",
+    "tab_all": "Todos"
   },
   "header": {
     "brand_subtitle": "PORTFÓLIO • DEV & QA",
@@ -38,6 +41,8 @@
     "download_cv": "Baixar Currículo (PDF)",
     "explore_btn": "Abrir Armários de Projetos",
     "station_banner": "ESTAÇÃO SOLAR // DEV • QA • AUTOMAÇÃO",
+    "tech_stickers_title": "ADESIVOS TECH // CLIQUE PARA COLAR NA TELA",
+    "open_sticker_pack": "Abrir Cartela",
     "toggle_3d": "Modo 3D Interativo",
     "toggle_art": "Estação Ilustrada",
     "curriculum_file": "Currículo-Higor_Milani.pdf",

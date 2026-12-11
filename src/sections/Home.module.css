@@ -382,6 +382,20 @@
   overflow: visible;
 }
 
+.stageDecalTopLeft {
+  position: absolute;
+  top: -20px;
+  left: -14px;
+  z-index: 6;
+}
+
+.stageDecalRight {
+  position: absolute;
+  top: 48px;
+  right: -18px;
+  z-index: 6;
+}
+
 .circuitEdgeAccent {
   position: absolute;
   left: -6px;
@@ -593,6 +607,82 @@
   margin-top: 0.15rem;
 }
 
+/* Tech Stack Street-Graffiti Sticker Wall */
+.techStickerWall {
+  position: relative;
+  z-index: 2;
+  margin-top: 1.35rem;
+  padding: 0.95rem 1.2rem 1.1rem;
+  background: rgba(8, 22, 24, 0.58);
+  border: 1px dashed rgba(94, 234, 212, 0.24);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+}
+
+[data-theme='day'] .techStickerWall {
+  background: var(--bg-paper);
+  border: 2px dashed var(--border-ink);
+}
+
+.wallHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 0.85rem;
+}
+
+.wallTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-family: var(--font-pixel);
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.wallTitle i {
+  color: #fbbf24;
+  font-size: 0.95rem;
+}
+
+.openPackBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.34rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 158, 11, 0.48);
+  background: rgba(245, 158, 11, 0.14);
+  color: #fbbf24;
+  font-family: var(--font-pixel);
+  font-size: 0.62rem;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.openPackBtn:hover {
+  background: rgba(245, 158, 11, 0.28);
+  transform: translateY(-1px);
+}
+
+[data-theme='day'] .openPackBtn {
+  background: var(--crt-yellow);
+  color: #13251d;
+  border-color: var(--border-ink);
+}
+
+.stickerStrip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem 0.95rem;
+  padding: 0.35rem 0.2rem;
+}
+
 @media (max-width: 1100px) {
   .pillarsBar {
     grid-template-columns: repeat(2, 1fr);
@@ -621,6 +711,19 @@
 @media (max-width: 768px) {
   .threeWrap {
     height: 340px;
+  }
+
+  .stageDecalTopLeft {
+    top: -12px;
+    left: -4px;
+  }
+
+  .stageDecalRight {
+    right: -4px;
+  }
+
+  .stickerStrip {
+    justify-content: center;
   }
 }
 

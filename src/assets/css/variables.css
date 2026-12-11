@@ -5,6 +5,7 @@
   --font-pixel: 'JetBrains Mono', monospace;
   --font-crt: 'VT323', monospace;
   --font-hand: 'Caveat', cursive;
+  --font-marker: 'Permanent Marker', 'Caveat', cursive;
 
   /* Solarpunk Sunlit Daylight Palette */
   --bg-sky-top: #cbeee6;

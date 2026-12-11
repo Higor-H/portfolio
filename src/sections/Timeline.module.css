@@ -36,6 +36,18 @@
   right: -12px;
 }
 
+.databricksSticker {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+}
+
+.postgresSticker {
+  position: absolute;
+  bottom: -14px;
+  left: -14px;
+}
+
 .consoleControls {
   display: flex;
   flex-direction: column;
