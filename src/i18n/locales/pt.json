@@ -75,9 +75,9 @@
         "subtitle": "Big Data, análise e inteligência artificial"
       },
       {
-        "icon": "leaf",
-        "title": "Tecnologia Sustentável",
-        "subtitle": "Soluções eficientes em harmonia com o ambiente"
+        "icon": "lock",
+        "title": "Cibersegurança",
+        "subtitle": "Segurança de aplicações, boas práticas e proteção de dados"
       }
     ],
     "roles": [
@@ -101,8 +101,8 @@
     "sheet_kicker": "// SOBRE MIM",
     "title": "Sobre",
     "span": "mim!",
-    "location": "Passo Fundo / RS",
-    "polaroid_caption": "Higor Milani • Passo Fundo / RS",
+    "location": "Brasil",
+    "polaroid_caption": "Higor Milani • Brasil",
     "sticky_loves": "Tecnologia, poesia, arte, café & gatos",
     "sticky_focus": "ATITUS • Ciência da Computação",
     "areas_badge": "ÁREAS DE INTERESSE",
@@ -118,7 +118,7 @@
       "Adaptável e flexível",
       "Pensamento crítico"
     ],
-    "description": "Sou Higor Milani, tenho {{age}} anos e curso Ciência da Computação na ATITUS. Tento sempre abraçar o diferente, gosto de aprender e vivenciar coisas novas — sempre que aprendo algo novo, busco implementar ou construir algo útil com esse conhecimento. Eu amo tecnologia, poesia, arte, café e gatos.",
+    "description": "Olá! Sou Higor Milani, tenho {{age}} anos e sou formado em Ciência da Computação pela Universidade Atitus.\n\nSou uma pessoa curiosa, apaixonada por tecnologia e inovação. Gosto de aprender, explorar novas ideias e vivenciar diferentes experiências. Sempre que aprendo algo novo, busco colocar esse conhecimento em prática, seja criando algo do zero ou melhorando algo que já existe.\n\nAlém da tecnologia, amo poesia, arte, café e, é claro, gatos.\n\nAcredito que trabalhar em equipe torna tudo mais interessante. Gosto de compartilhar conhecimentos, ouvir diferentes perspectivas e construir coisas junto com outras pessoas. Afinal, sempre temos algo a ensinar e muito a aprender uns com os outros.",
     "popup_title": "Meus",
     "popup_span": "Cursos",
     "read_more": "Ler cartão"

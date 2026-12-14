@@ -13,6 +13,7 @@ const PILLAR_ICONS = {
   shield: 'bx bx-shield-quarter',
   data: 'bx bx-data',
   leaf: 'bx bx-leaf',
+  lock: 'bx bx-lock-alt',
 };
 
 const Home = ({ theme = 'night', onSlapSticker, onOpenStickers }) => {

@@ -75,9 +75,9 @@
         "subtitle": "Big Data, analytics & artificial intelligence"
       },
       {
-        "icon": "leaf",
-        "title": "Sustainable Tech",
-        "subtitle": "Efficient solutions in harmony with nature"
+        "icon": "lock",
+        "title": "Cybersecurity",
+        "subtitle": "Application security, best practices & data protection"
       }
     ],
     "roles": [
@@ -101,8 +101,8 @@
     "sheet_kicker": "// ABOUT ME",
     "title": "About",
     "span": "Me!",
-    "location": "Passo Fundo / Brazil",
-    "polaroid_caption": "Higor Milani • Passo Fundo / Brazil",
+    "location": "Brazil",
+    "polaroid_caption": "Higor Milani • Brazil",
     "sticky_loves": "Tech, poetry, art, coffee & cats",
     "sticky_focus": "ATITUS • Computer Science",
     "areas_badge": "AREAS OF INTEREST",
@@ -118,7 +118,7 @@
       "Adaptable and flexible",
       "Critical thinking"
     ],
-    "description": "I am Higor Milani, {{age}} years old, studying Computer Science at ATITUS. I always embrace new perspectives and love learning and experiencing new things — whenever I learn something new, I turn it into something practical and meaningful. I love technology, poetry, art, coffee, and cats.",
+    "description": "Hello! I'm Higor Milani, {{age}} years old, and I hold a degree in Computer Science from Atitus University.\n\nI'm a curious person, passionate about technology and innovation. I love learning, exploring new ideas, and embracing different experiences. Whenever I learn something new, I look for ways to put it into practice, whether by building something from scratch or improving something that already exists.\n\nBeyond technology, I love poetry, art, coffee, and, of course, cats.\n\nI believe teamwork makes everything more interesting. I enjoy sharing knowledge, listening to different perspectives, and building things alongside others. After all, we always have something to teach and a lot to learn from one another.",
     "popup_title": "My",
     "popup_span": "Courses",
     "read_more": "Read card"

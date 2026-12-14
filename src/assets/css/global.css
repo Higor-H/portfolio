@@ -37,6 +37,7 @@ body {
 main {
   position: relative;
   z-index: 2;
+  padding-top: 5.5rem;
 }
 
 section {
@@ -44,6 +45,7 @@ section {
   padding: 4.5rem clamp(1.1rem, 4.5vw, 4.5rem);
   max-width: 1380px;
   margin: 0 auto;
+  scroll-margin-top: 5.5rem;
 }
 
 /* Burnt-Orange Torn Masking Tape Accent */
@@ -87,7 +89,12 @@ section {
 }
 
 @media (max-width: 768px) {
+  main {
+    padding-top: 4.8rem;
+  }
+
   section {
     padding: 3.4rem 1rem;
+    scroll-margin-top: 4.8rem;
   }
 }

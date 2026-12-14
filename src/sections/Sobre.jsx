@@ -227,9 +227,13 @@ const Sobre = () => {
                 </div>
               </div>
 
-              <p className={styles.bioParagraph}>
-                {t('about.description', { age: getAge('2004-08-15') })}
-              </p>
+              <div className={styles.bioParagraph}>
+                {t('about.description', { age: getAge('2004-08-15') })
+                  .split('\n\n')
+                  .map((paragraph, idx) => (
+                    <p key={idx}>{paragraph}</p>
+                  ))}
+              </div>
 
               <div className={styles.traitsPill}>
                 <i className="bx bxs-bolt" aria-hidden="true"></i>
