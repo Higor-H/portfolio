@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import SectionHeader from '../components/Sections_Header/index.jsx';
 import { DieCutSticker } from '../components/StickerSystem';
@@ -14,6 +14,9 @@ function Timeline() {
   const [activeFilter, setActiveFilter] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [copiedCode, setCopiedCode] = useState(null);
+  const [viewMode, setViewMode] = useState('cards');
+  const [selectedItem, setSelectedItem] = useState(null);
+  const ganttScrollRef = useRef(null);
 
   const counts = useMemo(() => {
     const c = { all: timelineData.length, work: 0, academic: 0, certification: 0, course: 0 };
@@ -24,9 +27,9 @@ function Timeline() {
     return c;
   }, [timelineData]);
 
-  const filteredByYear = useMemo(() => {
+  const filteredItems = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    const matches = timelineData.filter((item) => {
+    return timelineData.filter((item) => {
       const normalizedType = item.type === 'education' ? 'academic' : item.type;
       if (activeFilter !== 'all' && normalizedType !== activeFilter) return false;
       if (!q) return true;
@@ -37,10 +40,12 @@ function Timeline() {
         String(item.period).toLowerCase().includes(q)
       );
     });
+  }, [timelineData, activeFilter, searchQuery]);
 
+  const filteredByYear = useMemo(() => {
     // Sort newest first, with work & academic prioritized within same year
     const priority = { work: 1, academic: 2, certification: 3, course: 4 };
-    const sorted = [...matches].sort((a, b) => {
+    const sorted = [...filteredItems].sort((a, b) => {
       if (b.startYear !== a.startYear) return b.startYear - a.startYear;
       return (priority[a.type] || 9) - (priority[b.type] || 9);
     });
@@ -53,12 +58,60 @@ function Timeline() {
     });
 
     return Array.from(groups.entries());
-  }, [timelineData, activeFilter, searchQuery]);
+  }, [filteredItems]);
 
-  const totalMatches = useMemo(
-    () => filteredByYear.reduce((acc, [, arr]) => acc + arr.length, 0),
-    [filteredByYear]
-  );
+  const ganttLayout = useMemo(() => {
+    if (filteredItems.length === 0) {
+      return { minYear: 2021, maxYear: 2026, totalSpan: 5, years: [], rows: [] };
+    }
+    let minYear = Infinity;
+    let maxYear = -Infinity;
+    const rowMap = new Map();
+
+    filteredItems.forEach((item) => {
+      const start = Number(item.startYear) || 2023;
+      const dur = Math.max(1, Number(item.duration) || 1);
+      if (start < minYear) minYear = start;
+      if (start + dur > maxYear) maxYear = start + dur;
+
+      const rowKey = item.row ?? 99;
+      if (!rowMap.has(rowKey)) rowMap.set(rowKey, []);
+      rowMap.get(rowKey).push(item);
+    });
+
+    const totalSpan = Math.max(1, maxYear - minYear);
+    const years = [];
+    for (let y = minYear; y <= maxYear; y += 1) {
+      years.push(y);
+    }
+
+    const rows = Array.from(rowMap.entries())
+      .sort(([a], [b]) => a - b)
+      .map(([rowKey, items]) => ({
+        rowKey,
+        items: [...items].sort((a, b) => a.startYear - b.startYear),
+      }));
+
+    return { minYear, maxYear, totalSpan, years, rows };
+  }, [filteredItems]);
+
+  const totalMatches = filteredItems.length;
+
+  useEffect(() => {
+    if (viewMode === 'chart' && ganttScrollRef.current) {
+      const el = ganttScrollRef.current;
+      el.scrollLeft = el.scrollWidth;
+    }
+  }, [viewMode, filteredItems]);
+
+  useEffect(() => {
+    if (!selectedItem) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setSelectedItem(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [selectedItem]);
 
   const handleCopyValidation = async (code) => {
     try {
@@ -109,9 +162,30 @@ function Timeline() {
 
         <div className={styles.consoleControls}>
           <div className={styles.consoleTopMeta}>
-            <span className={styles.resultsScreen}>
-              &gt; {t('timeline.results_count', { count: totalMatches })}
-            </span>
+            <div className={styles.metaLeftGroup}>
+              <span className={styles.resultsScreen}>
+                &gt; {t('timeline.results_count', { count: totalMatches })}
+              </span>
+
+              <div className={styles.viewToggle} role="group" aria-label="Timeline view mode">
+                <button
+                  type="button"
+                  onClick={() => setViewMode('cards')}
+                  className={`${styles.viewBtn} ${viewMode === 'cards' ? styles.viewBtnActive : ''}`}
+                >
+                  <i className="bx bx-grid-alt" aria-hidden="true"></i>
+                  <span>{t('timeline.view_cards')}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setViewMode('chart')}
+                  className={`${styles.viewBtn} ${viewMode === 'chart' ? styles.viewBtnActive : ''}`}
+                >
+                  <i className="bx bx-bar-chart-alt-2" aria-hidden="true"></i>
+                  <span>{t('timeline.view_chart')}</span>
+                </button>
+              </div>
+            </div>
 
             <p className={styles.linkedinCallout}>
               {t('timeline.linkedin_text')}{' '}
@@ -159,8 +233,8 @@ function Timeline() {
         </div>
       </div>
 
-      {/* Clean, Effortless Chronological Stream Grouped by Year */}
-      {filteredByYear.length === 0 ? (
+      {/* Chronological Cards (default) or Linear Timeline Chart */}
+      {filteredItems.length === 0 ? (
         <div className={styles.emptyBox}>
           <p>{t('timeline.empty_state')}</p>
           <button
@@ -173,6 +247,89 @@ function Timeline() {
           >
             {t('timeline.clear_filters')}
           </button>
+        </div>
+      ) : viewMode === 'chart' ? (
+        <div className={styles.ganttBoard}>
+          <div className={styles.ganttTopBar}>
+            <span className={styles.ganttHint}>
+              <i className="bx bx-info-circle" aria-hidden="true"></i>
+              {t('timeline.chart_hint')}
+            </span>
+            <span className={styles.ganttRangeBadge}>
+              {ganttLayout.minYear} — {ganttLayout.maxYear}
+            </span>
+          </div>
+
+          <div ref={ganttScrollRef} className={styles.ganttViewport}>
+            <div
+              className={styles.ganttCanvas}
+              style={{ minWidth: `${Math.max(ganttLayout.totalSpan * 190, 740)}px` }}
+            >
+              {/* Vertical Year Gridlines */}
+              <div className={styles.ganttGridLines} aria-hidden="true">
+                {ganttLayout.years.map((yr) => {
+                  const pct = ((yr - ganttLayout.minYear) / ganttLayout.totalSpan) * 100;
+                  return (
+                    <span
+                      key={yr}
+                      className={styles.ganttGridLine}
+                      style={{ left: `${pct}%` }}
+                    />
+                  );
+                })}
+              </div>
+
+              {/* Stacked Track Rows */}
+              <div className={styles.ganttTracks}>
+                {ganttLayout.rows.map(({ rowKey, items }) => (
+                  <div key={rowKey} className={styles.ganttRow}>
+                    {items.map((item) => {
+                      const normType = item.type === 'education' ? 'academic' : item.type;
+                      const startPct =
+                        ((item.startYear - ganttLayout.minYear) / ganttLayout.totalSpan) * 100;
+                      const widthPct =
+                        ((Math.max(1, Number(item.duration) || 1)) / ganttLayout.totalSpan) * 100;
+                      return (
+                        <button
+                          key={`${item.id}-${item.title}`}
+                          type="button"
+                          onClick={() => setSelectedItem(item)}
+                          className={`${styles.ganttItem} ${styles[`gantt_${normType}`]}`}
+                          style={{
+                            left: `${startPct}%`,
+                            width: `calc(${widthPct}% - 8px)`,
+                          }}
+                          title={`${item.period} • ${item.institution} — ${item.title}`}
+                        >
+                          <span className={styles.ganttPeriod}>{item.period}</span>
+                          <span className={styles.ganttInst}>{item.institution}</span>
+                          <span className={styles.ganttTitle}>{item.title}</span>
+                          <span className={styles.ganttBar} aria-hidden="true" />
+                        </button>
+                      );
+                    })}
+                  </div>
+                ))}
+              </div>
+
+              {/* Bottom Year Axis */}
+              <div className={styles.ganttAxis}>
+                {ganttLayout.years.map((yr, idx) => {
+                  const pct = ((yr - ganttLayout.minYear) / ganttLayout.totalSpan) * 100;
+                  const isLast = idx === ganttLayout.years.length - 1;
+                  return (
+                    <span
+                      key={yr}
+                      className={`${styles.ganttTick} ${isLast ? styles.ganttTickEnd : ''}`}
+                      style={{ left: `${pct}%` }}
+                    >
+                      {yr}
+                    </span>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
         </div>
       ) : (
         <div className={styles.yearStream}>
@@ -240,6 +397,78 @@ function Timeline() {
               </div>
             </div>
           ))}
+        </div>
+      )}
+
+      {/* Detail Modal when clicking a bar in Timeline Chart view */}
+      {selectedItem && (
+        <div
+          className={styles.detailBackdrop}
+          onClick={() => setSelectedItem(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedItem.title}
+        >
+          <div
+            className={`${styles.detailCard} ${
+              styles[`type_${selectedItem.type === 'education' ? 'academic' : selectedItem.type}`]
+            }`}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className={styles.detailHeader}>
+              <div className={styles.cardTop}>
+                <span className={styles.typeChip}>
+                  <i className={selectedItem.icon}></i>
+                  {getTypeLabel(selectedItem.type === 'education' ? 'academic' : selectedItem.type)}
+                </span>
+                <span className={styles.periodTag}>{selectedItem.period}</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedItem(null)}
+                className={styles.detailCloseBtn}
+                aria-label={t('timeline.close_detail')}
+              >
+                <i className="bx bx-x"></i>
+              </button>
+            </div>
+
+            <h3 className={styles.recordTitle}>{selectedItem.title}</h3>
+            <p className={styles.institutionName}>{selectedItem.institution}</p>
+            <p className={styles.detailDesc}>{selectedItem.description}</p>
+
+            {(selectedItem.url || selectedItem.validation) && (
+              <div className={styles.cardActions}>
+                {selectedItem.validation && (
+                  <button
+                    type="button"
+                    onClick={() => handleCopyValidation(selectedItem.validation)}
+                    className={styles.validationBtn}
+                    title={t('timeline.copy_code')}
+                  >
+                    <i className={copiedCode === selectedItem.validation ? 'bx bx-check' : 'bx bx-copy'}></i>
+                    <span>
+                      {copiedCode === selectedItem.validation
+                        ? t('timeline.copied_code')
+                        : `${t('timeline.tooltip.validation_code')} ${selectedItem.validation}`}
+                    </span>
+                  </button>
+                )}
+
+                {selectedItem.url && (
+                  <a
+                    href={selectedItem.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={styles.certLink}
+                  >
+                    <span>{t('timeline.tooltip.certificate')}</span>
+                    <i className="bx bx-link-external"></i>
+                  </a>
+                )}
+              </div>
+            )}
+          </div>
         </div>
       )}
     </section>

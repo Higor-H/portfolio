@@ -136,6 +136,10 @@
     "results_count": "{{count}} records found",
     "empty_state": "No records match this filter.",
     "clear_filters": "Reset filters",
+    "view_cards": "Cards",
+    "view_chart": "Timeline Chart",
+    "chart_hint": "Click any bar to inspect details, validation code, and certificate.",
+    "close_detail": "Close",
     "legend": {
       "education": "Education",
       "work": "Work",

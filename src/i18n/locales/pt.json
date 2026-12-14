@@ -136,6 +136,10 @@
     "results_count": "{{count}} registros encontrados",
     "empty_state": "Nenhum registro encontrado para esse filtro.",
     "clear_filters": "Limpar filtros",
+    "view_cards": "Cards",
+    "view_chart": "Linha do Tempo",
+    "chart_hint": "Clique em qualquer barra para ver detalhes, código de validação e certificado.",
+    "close_detail": "Fechar",
     "legend": {
       "education": "Educação",
       "work": "Trabalho",
