@@ -24,7 +24,7 @@ function drawCrtScreen(ctx, mood, blink, pulseFrame, isNight) {
   // Top pixel HUD bar (inspired by Ref #3 pixel phone)
   ctx.fillStyle = '#5eead4';
   ctx.font = 'bold 16px monospace';
-  ctx.fillText('SOLAR-OS', 18, 28);
+  ctx.fillText('HM-OS', 18, 28);
 
   // Battery icon
   ctx.strokeStyle = '#ffd23f';

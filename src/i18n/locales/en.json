@@ -57,6 +57,7 @@
     "bot_status_code": "COMPILING IDEAS // ZERO BUGS!",
     "bot_status_water": "FLORA BLOOMING! +12% OXYGEN",
     "bot_status_love": "COFFEE + CATS + CODE = PERFECTION",
+    "terminal_injection_warning": "Nice try, no injections here ;)",
     "pillars": [
       {
         "icon": "code",

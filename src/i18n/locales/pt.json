@@ -57,6 +57,7 @@
     "bot_status_code": "COMPILANDO IDEIAS // ZERO BUGS!",
     "bot_status_water": "FLORA CRESCENDO! +12% OXIGÊNIO",
     "bot_status_love": "CAFÉ + GATOS + CÓDIGO = PERFEIÇÃO",
+    "terminal_injection_warning": "Boa tentativa, sem injections aqui ;)",
     "pillars": [
       {
         "icon": "code",

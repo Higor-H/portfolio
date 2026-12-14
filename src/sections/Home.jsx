@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import Typed from 'typed.js';
 import SolarpunkScene from '../components/SolarpunkScene';
+import BotTerminal from '../components/BotTerminal';
 import { DieCutSticker, TECH_STICKER_IDS } from '../components/StickerSystem';
 import styles from './Home.module.css';
 
@@ -20,7 +21,6 @@ const Home = ({ theme = 'night', onSlapSticker, onOpenStickers }) => {
 
   const [moodIndex, setMoodIndex] = useState(0);
   const [waterCount, setWaterCount] = useState(0);
-  const [statusKey, setStatusKey] = useState('bot_status_happy');
 
   useEffect(() => {
     if (!typedRef.current) return undefined;
@@ -36,24 +36,17 @@ const Home = ({ theme = 'night', onSlapSticker, onOpenStickers }) => {
   }, [t, i18n.language]);
 
   const handleCycleMood = useCallback(() => {
-    setMoodIndex((prev) => {
-      const next = (prev + 1) % 4;
-      const keys = ['bot_status_happy', 'bot_status_water', 'bot_status_code', 'bot_status_love'];
-      setStatusKey(keys[next]);
-      return next;
-    });
+    setMoodIndex((prev) => (prev + 1) % 4);
   }, []);
 
-  const handleWaterMoss = () => {
+  const handleSetMood = useCallback((idx) => {
+    setMoodIndex(idx);
+  }, []);
+
+  const handleWaterMoss = useCallback(() => {
     setWaterCount((prev) => prev + 1);
     setMoodIndex(1);
-    setStatusKey('bot_status_water');
-  };
-
-  const handlePressStart = () => {
-    setMoodIndex(2);
-    setStatusKey('bot_status_code');
-  };
+  }, []);
 
   const pillars = t('home.pillars', { returnObjects: true });
 
@@ -259,28 +252,17 @@ const Home = ({ theme = 'night', onSlapSticker, onOpenStickers }) => {
                 theme={theme}
                 onBotClick={handleCycleMood}
               />
-              <div className={styles.crtTicker}>
-                <span className={styles.tickerDot} />
-                <span>{t(`home.${statusKey}`)}</span>
-              </div>
             </div>
             <div className={styles.circuitEdgeAccent} aria-hidden="true" />
           </div>
 
-          <div className={styles.threeControls}>
-            <button type="button" onClick={handleCycleMood} className={styles.deckBtn}>
-              <i className="bx bx-smile" aria-hidden="true"></i>
-              <span>{t('home.bot_btn_mood')}</span>
-            </button>
-            <button type="button" onClick={handleWaterMoss} className={`${styles.deckBtn} ${styles.waterBtn}`}>
-              <span>{t('home.bot_btn_water')}</span>
-            </button>
-            <button type="button" onClick={handlePressStart} className={`${styles.deckBtn} ${styles.startBtn}`}>
-              <i className="bx bx-joystick" aria-hidden="true"></i>
-              <span>{t('home.bot_btn_start')}</span>
-            </button>
-          </div>
-          <p className={styles.dioramaHint}>{t('home.bot_hint')}</p>
+          <BotTerminal
+            moodIndex={moodIndex}
+            waterCount={waterCount}
+            onSetMood={handleSetMood}
+            onCycleMood={handleCycleMood}
+            onWaterMoss={handleWaterMoss}
+          />
         </div>
       </div>
 
