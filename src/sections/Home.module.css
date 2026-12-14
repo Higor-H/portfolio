@@ -220,6 +220,28 @@
   font-weight: 700;
 }
 
+.bioText p {
+  margin: 0;
+}
+
+.bioText p + p {
+  margin-top: 0.55rem;
+}
+
+.bioLink {
+  color: var(--paper-ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: #d95729;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  transition: color 0.15s ease;
+}
+
+.bioLink:hover {
+  color: #d95729;
+}
+
 .ctaRow {
   display: flex;
   flex-wrap: wrap;

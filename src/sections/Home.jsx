@@ -139,13 +139,23 @@ const Home = ({ theme = 'night', onSlapSticker, onOpenStickers }) => {
               </div>
             </div>
 
-            <p className={styles.bioText}>
-              {t('home.description_prefix')}
-              <strong>{t('home.description_bold1')}</strong>
-              {t('home.description_mid')}
-              <strong>{t('home.description_bold2')}</strong>
-              {t('home.description_suffix')}
-            </p>
+            <div className={styles.bioText}>
+              <p>
+                {t('home.description_prefix')}
+                <strong>{t('home.description_bold1')}</strong>
+                {t('home.description_mid')}
+                <a
+                  href="https://www.atitus.edu.br/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.bioLink}
+                >
+                  {t('home.description_bold2')}
+                </a>
+                {t('home.description_suffix')}
+              </p>
+              <p>{t('home.description_p2')}</p>
+            </div>
 
             <div className={styles.ctaRow}>
               <a href="#portfolio" className={styles.primaryCta}>
