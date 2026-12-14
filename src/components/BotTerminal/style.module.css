@@ -2,7 +2,7 @@
   margin-top: 0.7rem;
   display: flex;
   flex-direction: column;
-  height: 192px;
+  height: 215px;
   border-radius: 8px;
   background: #141617;
   border: 1.5px solid rgba(235, 227, 210, 0.24);
@@ -116,9 +116,73 @@
   color: rgba(235, 227, 210, 0.35);
 }
 
+.fetchBlock {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  margin: 0.25rem 0 0.35rem;
+  flex-wrap: wrap;
+}
+
+.fetchArt {
+  margin: 0;
+  font-family: inherit;
+  font-size: 0.7rem;
+  line-height: 1.25;
+  color: #86efac;
+  flex-shrink: 0;
+  white-space: pre;
+}
+
+.fetchInfo {
+  flex: 1;
+  min-width: 190px;
+  font-size: 0.72rem;
+  line-height: 1.38;
+}
+
+.fetchHeader {
+  font-weight: 700;
+}
+
+.fetchDivider {
+  color: rgba(235, 227, 210, 0.35);
+  margin-bottom: 0.12rem;
+}
+
+.fetchRow {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.fetchLabel {
+  color: #d95729;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.fetchVal {
+  color: #ebe3d2;
+  word-break: break-word;
+}
+
+.fetchPalette {
+  display: flex;
+  gap: 4px;
+  margin-top: 0.35rem;
+}
+
+.swatch {
+  width: 14px;
+  height: 9px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
 @media (max-width: 768px) {
   .terminalShell {
-    height: 175px;
+    height: 190px;
     font-size: 0.72rem;
   }
 }

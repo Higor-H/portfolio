@@ -28,6 +28,8 @@ const COMMAND_LIST = [
   'uname',
   'date',
   'history',
+  'neofetch',
+  'fastfetch',
   'status',
   'mood',
   'water',
@@ -216,6 +218,183 @@ function detectInjection(input) {
   return INJECTION_PATTERNS.some((pattern) => pattern.test(input));
 }
 
+const FETCH_PALETTE = [
+  '#2b2d2f',
+  '#d95729',
+  '#fbbf24',
+  '#86efac',
+  '#5eead4',
+  '#6c8376',
+  '#e4cfa9',
+  '#f7f3eb',
+];
+
+function getRobotAscii() {
+  return [
+    '   \\     /',
+    '    \\___/',
+    '.-----------.',
+    '|.---------.|',
+    '|| /\\   /\\ ||',
+    '||o  \\_/  o||',
+    "|'---------'|",
+    "'-----------'",
+  ].join('\n');
+}
+
+function getGpuInfo(isEn) {
+  const fallback = isEn
+    ? 'SolarGFX RTX-Moss 8GB (fallback)'
+    : 'SolarGFX RTX-Moss 8GB (simulado)';
+  try {
+    const canvas = document.createElement('canvas');
+    const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+    if (!gl) return fallback;
+    const ext = gl.getExtension('WEBGL_debug_renderer_info');
+    let raw = '';
+    if (ext) {
+      raw = gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) || '';
+    } else {
+      raw = gl.getParameter(gl.RENDERER) || '';
+    }
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+    if (!raw) return fallback;
+    const angleMatch = raw.match(/ANGLE\s*\([^,]+,\s*([^,()]+(?:\([^)]*\))?[^,]*)/i);
+    if (angleMatch && angleMatch[1]) {
+      return angleMatch[1].replace(/\s*Direct3D.*$/i, '').trim();
+    }
+    return raw.trim();
+  } catch {
+    return fallback;
+  }
+}
+
+function getOsInfo() {
+  try {
+    const uaDataPlat = navigator.userAgentData?.platform || '';
+    const ua = navigator.userAgent || '';
+    const plat = navigator.platform || '';
+    const source = `${uaDataPlat} ${plat} ${ua}`;
+    if (/Win/i.test(source)) return 'Windows';
+    if (/Android/i.test(source)) return 'Android';
+    if (/iPhone|iPad|iPod/i.test(source)) return 'iOS';
+    if (/Mac/i.test(source)) return 'macOS';
+    if (/Linux/i.test(source)) return 'Linux';
+  } catch {
+    // ignore
+  }
+  return 'HM-OS 3.0.4 x86_64';
+}
+
+function getBrowserInfo() {
+  try {
+    const ua = navigator.userAgent || '';
+    if (/Edg\//i.test(ua)) return 'Microsoft Edge';
+    if (/OPR\//i.test(ua) || /Opera/i.test(ua)) return 'Opera';
+    if (/Firefox\//i.test(ua)) return 'Mozilla Firefox';
+    if (/Chrome\//i.test(ua)) return 'Google Chrome';
+    if (/Safari\//i.test(ua)) return 'Apple Safari';
+  } catch {
+    // ignore
+  }
+  return 'CRT-Bot Station Mk.III';
+}
+
+function getCpuInfo(isEn) {
+  try {
+    const cores = navigator.hardwareConcurrency;
+    if (typeof cores === 'number' && cores > 0) {
+      return `${cores} ${isEn ? 'cores' : 'núcleos'}`;
+    }
+  } catch {
+    // ignore
+  }
+  return isEn ? '8 cores (SolarCore v3)' : '8 núcleos (SolarCore v3)';
+}
+
+function getMemoryInfo(isEn) {
+  try {
+    const mem = navigator.deviceMemory;
+    if (typeof mem === 'number' && mem > 0) {
+      if (mem >= 8) {
+        return isEn ? '8 GB+ (browser cap)' : '8 GB+ (limite do navegador)';
+      }
+      return `~${mem} GB`;
+    }
+  } catch {
+    // ignore
+  }
+  return isEn ? '16 GB DDR5 (fallback)' : '16 GB DDR5 (simulado)';
+}
+
+function getNetworkInfo(isEn) {
+  const fallback = isEn
+    ? 'Wi-Fi 6 // 5GHz (fallback)'
+    : 'Wi-Fi 6 // 5GHz (simulado)';
+  try {
+    if (navigator.onLine === false) return 'Offline';
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (!conn) return fallback;
+    const typeLabel =
+      conn.type === 'wifi'
+        ? 'Wi-Fi'
+        : conn.type === 'ethernet'
+          ? 'Ethernet'
+          : conn.type === 'cellular'
+            ? 'Cellular'
+            : 'Online';
+    const parts = [];
+    if (conn.effectiveType) parts.push(conn.effectiveType);
+    if (typeof conn.downlink === 'number' && conn.downlink > 0) {
+      parts.push(`${conn.downlink} Mbps`);
+    }
+    return parts.length > 0 ? `${typeLabel} (${parts.join(' • ')})` : typeLabel;
+  } catch {
+    return fallback;
+  }
+}
+
+function getUptime() {
+  try {
+    const totalSec = Math.max(1, Math.floor(performance.now() / 1000));
+    const h = Math.floor(totalSec / 3600);
+    const m = Math.floor((totalSec % 3600) / 60);
+    const s = totalSec % 60;
+    if (h > 0) return `${h}h ${m}m ${s}s`;
+    if (m > 0) return `${m}m ${s}s`;
+    return `${s}s`;
+  } catch {
+    return '42s';
+  }
+}
+
+function collectSystemFetchData({ moodIndex, waterCount, isEn }) {
+  const res =
+    typeof window !== 'undefined' && window.screen?.width && window.screen?.height
+      ? `${window.screen.width}x${window.screen.height}`
+      : '1920x1080';
+
+  return {
+    ascii: getRobotAscii(moodIndex),
+    rows: [
+      { label: 'OS', value: `${getOsInfo()} (HM-OS 3.0)` },
+      { label: 'Host', value: getBrowserInfo() },
+      { label: 'Uptime', value: getUptime() },
+      { label: 'Res', value: res },
+      { label: 'CPU', value: getCpuInfo(isEn) },
+      { label: 'GPU', value: getGpuInfo(isEn) },
+      { label: 'RAM', value: getMemoryInfo(isEn) },
+      { label: 'Wi-Fi', value: getNetworkInfo(isEn) },
+      {
+        label: 'Bot',
+        value: `${(MOODS[moodIndex] || 'classic').toUpperCase()} • ${
+          isEn ? 'Moss' : 'Musgo'
+        } Lv.${waterCount}`,
+      },
+    ],
+  };
+}
+
 const BotTerminal = ({
   moodIndex = 0,
   waterCount = 0,
@@ -314,7 +493,7 @@ const BotTerminal = ({
             { type: 'info', text: '  cat <file>      read file contents' },
             { type: 'info', text: '  echo txt > file write or append (>>) to file' },
             { type: 'info', text: '  rm [-r] <path>  remove file or directory' },
-            { type: 'info', text: '  clear, whoami, uname, date, history' },
+            { type: 'info', text: '  clear, whoami, uname, date, history, neofetch, fastfetch' },
             { type: 'warn', text: 'CRT-Bot commands:' },
             { type: 'success', text: '  status [mood]   show bot state or switch mood' },
             { type: 'success', text: '  mood [name]     classic | happy | start | love' },
@@ -332,7 +511,7 @@ const BotTerminal = ({
             { type: 'info', text: '  cat <arq>       exibe conteúdo do arquivo' },
             { type: 'info', text: '  echo txt > arq  escreve ou anexa (>>) no arquivo' },
             { type: 'info', text: '  rm [-r] <alvo>  remove arquivo ou pasta' },
-            { type: 'info', text: '  clear, whoami, uname, date, history' },
+            { type: 'info', text: '  clear, whoami, uname, date, history, neofetch, fastfetch' },
             { type: 'warn', text: 'Comandos do CRT-Bot:' },
             { type: 'success', text: '  status [humor]  mostra status ou muda expressão' },
             { type: 'success', text: '  mood [nome]     classic | happy | start | love' },
@@ -371,6 +550,13 @@ const BotTerminal = ({
         list.forEach((item, idx) => {
           out.push({ type: 'muted', text: `  ${idx + 1}  ${item}` });
         });
+        break;
+      }
+
+      case 'neofetch':
+      case 'fastfetch': {
+        const data = collectSystemFetchData({ moodIndex, waterCount, isEn });
+        out.push({ type: 'fetch', data });
         break;
       }
 
@@ -874,6 +1060,33 @@ const BotTerminal = ({
                 <span className={styles.promptDollar}>$</span>{' '}
                 <span>{line.text}</span>
               </>
+            ) : line.type === 'fetch' ? (
+              <div className={styles.fetchBlock}>
+                <pre className={styles.fetchArt}>{line.data.ascii}</pre>
+                <div className={styles.fetchInfo}>
+                  <div className={styles.fetchHeader}>
+                    <span className={styles.promptUser}>higor</span>
+                    <span className={styles.promptSep}>@</span>
+                    <span className={styles.promptPath}>hm-os</span>
+                  </div>
+                  <div className={styles.fetchDivider}>-----------</div>
+                  {line.data.rows.map((row) => (
+                    <div key={row.label} className={styles.fetchRow}>
+                      <span className={styles.fetchLabel}>{row.label}:</span>
+                      <span className={styles.fetchVal}>{row.value}</span>
+                    </div>
+                  ))}
+                  <div className={styles.fetchPalette} aria-hidden="true">
+                    {FETCH_PALETTE.map((hex) => (
+                      <span
+                        key={hex}
+                        className={styles.swatch}
+                        style={{ backgroundColor: hex }}
+                      />
+                    ))}
+                  </div>
+                </div>
+              </div>
             ) : (
               line.text
             )}
