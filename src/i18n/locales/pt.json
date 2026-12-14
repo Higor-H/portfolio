@@ -124,10 +124,10 @@
     "read_more": "Ler cartão"
   },
   "timeline": {
-    "kicker": "BIO-CONSOLE // REGISTRO CRONOLÓGICO",
+    "kicker": "// REGISTRO CRONOLÓGICO",
     "title": "Minha",
     "span": "Jornada!",
-    "subtitle": "Cursos, experiências profissionais, formação acadêmica e reconhecimentos — organizados para leitura rápida.",
+    "subtitle": "Cursos, experiências profissionais, formação acadêmica e reconhecimentos.",
     "linkedin_text": "Veja o histórico completo no LinkedIn:",
     "search_placeholder": "Buscar por Java, Cloud, QA, Google, Segurança...",
     "filter_all": "Todos",

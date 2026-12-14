@@ -94,12 +94,12 @@ function Timeline() {
         subtitle={t('timeline.subtitle')}
       />
 
-      {/* Bio-Machine Control Deck (Inspired by Ref #8 FISH-E Voxel Machine) */}
+      {/* HM-OS Retro Floppy Disk Archive Deck */}
       <div className={styles.bioConsole}>
         <div className={styles.bioArtworkCard}>
           <img
-            src="/img/Solarpunk/bio_machine.jpg"
-            alt="Solarpunk Voxel Bio-Aquarium Console"
+            src="/img/Solarpunk/floppy_archive.jpg"
+            alt="HM-OS Vintage Floppy Disk Archive with Stickers"
             loading="lazy"
           />
           <DieCutSticker id="databricks" size="sm" rotate={6} className={styles.databricksSticker} />
@@ -212,7 +212,7 @@ function Timeline() {
                               className={styles.validationBtn}
                               title={t('timeline.copy_code')}
                             >
-                              <i className="bx bx-copy"></i>
+                              <i className={copiedCode === item.validation ? 'bx bx-check' : 'bx bx-copy'}></i>
                               <span>
                                 {copiedCode === item.validation
                                   ? t('timeline.copied_code')

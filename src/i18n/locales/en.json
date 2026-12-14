@@ -124,10 +124,10 @@
     "read_more": "Read card"
   },
   "timeline": {
-    "kicker": "BIO-CONSOLE // CHRONOLOGICAL LOG",
+    "kicker": "// CHRONOLOGICAL LOG",
     "title": "My",
     "span": "Journey!",
-    "subtitle": "Work experience, academic degree, courses, and honors — organized for effortless reading.",
+    "subtitle": "Work experience, academic degree, courses, and honors.",
     "linkedin_text": "See my full background on LinkedIn:",
     "search_placeholder": "Search Java, Cloud, QA, Google, Security...",
     "filter_all": "All",
