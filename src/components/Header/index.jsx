@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import LanguageSwitcher from '../LanguageSwitcher/index.jsx';
 import styles from './style.module.css';
 
-const NAV_IDS = ['home', 'portfolio', 'timeline', 'destaques', 'sobre', 'contato'];
+const NAV_IDS = ['home', 'sobre', 'timeline', 'destaques', 'contato'];
 
 const Header = ({
   theme = 'night',
@@ -42,10 +42,9 @@ const Header = ({
 
   const navItems = [
     { id: 'home', label: t('header.home'), icon: 'bx-home-alt-2' },
-    { id: 'portfolio', label: t('header.portfolio'), icon: 'bx-layer' },
-    { id: 'timeline', label: t('header.timeline'), icon: 'bx-briefcase-alt-2' },
-    { id: 'destaques', label: t('header.highlights'), icon: 'bx-code-alt' },
     { id: 'sobre', label: t('header.about'), icon: 'bx-user' },
+    { id: 'timeline', label: t('header.timeline'), icon: 'bx-briefcase-alt-2' },
+    { id: 'destaques', label: t('header.highlights'), icon: 'bx-star' },
     { id: 'contato', label: t('header.contact'), icon: 'bx-envelope' },
   ];
 

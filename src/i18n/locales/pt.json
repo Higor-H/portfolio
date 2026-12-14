@@ -17,17 +17,17 @@
     "tab_all": "Todos"
   },
   "header": {
-    "brand_subtitle": "PORTFÓLIO • DEV & QA",
+    "brand_subtitle": "PORTFÓLIO",
     "home": "Início",
     "about": "Sobre",
     "timeline": "Experiência",
     "portfolio": "Projetos",
-    "highlights": "Tecnologias",
+    "highlights": "Destaques",
     "contact": "Contato",
     "available": "Disponível para oportunidades"
   },
   "home": {
-    "badge": "SOLAR-OS v3.0 // ONLINE",
+    "badge": "PORTFÓLIO",
     "sticky_note": "Máquinas, código & natureza em harmonia 🌱",
     "greeting": "Olá, meu nome é",
     "role_intro": "Operando sistemas como",

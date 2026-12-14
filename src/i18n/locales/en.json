@@ -17,7 +17,7 @@
     "tab_all": "All"
   },
   "header": {
-    "brand_subtitle": "PORTFOLIO • DEV & QA",
+    "brand_subtitle": "PORTFOLIO",
     "home": "Home",
     "about": "About",
     "timeline": "Experience",
@@ -27,7 +27,7 @@
     "available": "Available for opportunities"
   },
   "home": {
-    "badge": "SOLAR-OS v3.0 // ONLINE",
+    "badge": "PORTFOLIO",
     "sticky_note": "Machines, clean code & nature in harmony 🌱",
     "greeting": "Hello, my name is",
     "role_intro": "Operating systems as",
