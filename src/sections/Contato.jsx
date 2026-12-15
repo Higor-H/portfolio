@@ -42,7 +42,6 @@ const Contato = () => {
           </span>
 
           <SectionHeader
-            kicker={t('contact.kicker')}
             title={t('contact.title') + ' '}
             span={t('contact.span')}
           />

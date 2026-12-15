@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import SectionHeader from '../components/Sections_Header';
 import { DieCutSticker } from '../components/StickerSystem';
@@ -171,26 +172,28 @@ const Destaques = () => {
       </div>
 
       {/* Lightbox for full-size trophy inspection */}
-      {zoomedImg && (
-        <div
-          className={styles.lightbox}
-          onClick={() => setZoomedImg(null)}
-          role="dialog"
-          aria-modal="true"
-        >
-          <div className={styles.lightboxContent} onClick={(e) => e.stopPropagation()}>
-            <button
-              type="button"
-              onClick={() => setZoomedImg(null)}
-              className={styles.closeZoomBtn}
-              aria-label={t('highlights.close_zoom')}
-            >
-              <i className="bx bx-x" aria-hidden="true"></i> {t('highlights.close_zoom')}
-            </button>
-            <img src={zoomedImg} alt={t('highlights.best_student.alt')} />
-          </div>
-        </div>
-      )}
+      {zoomedImg &&
+        createPortal(
+          <div
+            className={styles.lightbox}
+            onClick={() => setZoomedImg(null)}
+            role="dialog"
+            aria-modal="true"
+          >
+            <div className={styles.lightboxContent} onClick={(e) => e.stopPropagation()}>
+              <button
+                type="button"
+                onClick={() => setZoomedImg(null)}
+                className={styles.closeZoomBtn}
+                aria-label={t('highlights.close_zoom')}
+              >
+                <i className="bx bx-x" aria-hidden="true"></i> {t('highlights.close_zoom')}
+              </button>
+              <img src={zoomedImg} alt={t('highlights.best_student.alt')} />
+            </div>
+          </div>,
+          document.body
+        )}
     </section>
   );
 };

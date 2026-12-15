@@ -8,7 +8,7 @@ const Footer = () => {
     <footer className={styles.footer}>
       <div className={styles.footerInner}>
         <div className={styles.footerBrand}>
-          <span className={styles.seedBadge}>🌱 HM-OS</span>
+          <span className={styles.seedBadge}><i className='bx bx-coffee'></i></span>
           <p>{t('footer.copyright')}</p>
         </div>
 

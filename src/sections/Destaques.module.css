@@ -313,7 +313,8 @@
 }
 
 .lightboxContent img {
-  max-height: 82vh;
+  max-height: 78vh;
+  max-width: 100%;
   width: auto;
   border-radius: 6px;
   border: 3px solid #eee6d5;

@@ -1,4 +1,5 @@
 import { useState, useMemo, useRef, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import SectionHeader from '../components/Sections_Header/index.jsx';
 import { DieCutSticker } from '../components/StickerSystem';
@@ -401,76 +402,78 @@ function Timeline() {
       )}
 
       {/* Detail Modal when clicking a bar in Timeline Chart view */}
-      {selectedItem && (
-        <div
-          className={styles.detailBackdrop}
-          onClick={() => setSelectedItem(null)}
-          role="dialog"
-          aria-modal="true"
-          aria-label={selectedItem.title}
-        >
+      {selectedItem &&
+        createPortal(
           <div
-            className={`${styles.detailCard} ${
-              styles[`type_${selectedItem.type === 'education' ? 'academic' : selectedItem.type}`]
-            }`}
-            onClick={(e) => e.stopPropagation()}
+            className={styles.detailBackdrop}
+            onClick={() => setSelectedItem(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={selectedItem.title}
           >
-            <div className={styles.detailHeader}>
-              <div className={styles.cardTop}>
-                <span className={styles.typeChip}>
-                  <i className={selectedItem.icon}></i>
-                  {getTypeLabel(selectedItem.type === 'education' ? 'academic' : selectedItem.type)}
-                </span>
-                <span className={styles.periodTag}>{selectedItem.period}</span>
+            <div
+              className={`${styles.detailCard} ${
+                styles[`type_${selectedItem.type === 'education' ? 'academic' : selectedItem.type}`]
+              }`}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className={styles.detailHeader}>
+                <div className={styles.cardTop}>
+                  <span className={styles.typeChip}>
+                    <i className={selectedItem.icon}></i>
+                    {getTypeLabel(selectedItem.type === 'education' ? 'academic' : selectedItem.type)}
+                  </span>
+                  <span className={styles.periodTag}>{selectedItem.period}</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSelectedItem(null)}
+                  className={styles.detailCloseBtn}
+                  aria-label={t('timeline.close_detail')}
+                >
+                  <i className="bx bx-x"></i>
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={() => setSelectedItem(null)}
-                className={styles.detailCloseBtn}
-                aria-label={t('timeline.close_detail')}
-              >
-                <i className="bx bx-x"></i>
-              </button>
+
+              <h3 className={styles.recordTitle}>{selectedItem.title}</h3>
+              <p className={styles.institutionName}>{selectedItem.institution}</p>
+              <p className={styles.detailDesc}>{selectedItem.description}</p>
+
+              {(selectedItem.url || selectedItem.validation) && (
+                <div className={styles.cardActions}>
+                  {selectedItem.validation && (
+                    <button
+                      type="button"
+                      onClick={() => handleCopyValidation(selectedItem.validation)}
+                      className={styles.validationBtn}
+                      title={t('timeline.copy_code')}
+                    >
+                      <i className={copiedCode === selectedItem.validation ? 'bx bx-check' : 'bx bx-copy'}></i>
+                      <span>
+                        {copiedCode === selectedItem.validation
+                          ? t('timeline.copied_code')
+                          : `${t('timeline.tooltip.validation_code')} ${selectedItem.validation}`}
+                      </span>
+                    </button>
+                  )}
+
+                  {selectedItem.url && (
+                    <a
+                      href={selectedItem.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className={styles.certLink}
+                    >
+                      <span>{t('timeline.tooltip.certificate')}</span>
+                      <i className="bx bx-link-external"></i>
+                    </a>
+                  )}
+                </div>
+              )}
             </div>
-
-            <h3 className={styles.recordTitle}>{selectedItem.title}</h3>
-            <p className={styles.institutionName}>{selectedItem.institution}</p>
-            <p className={styles.detailDesc}>{selectedItem.description}</p>
-
-            {(selectedItem.url || selectedItem.validation) && (
-              <div className={styles.cardActions}>
-                {selectedItem.validation && (
-                  <button
-                    type="button"
-                    onClick={() => handleCopyValidation(selectedItem.validation)}
-                    className={styles.validationBtn}
-                    title={t('timeline.copy_code')}
-                  >
-                    <i className={copiedCode === selectedItem.validation ? 'bx bx-check' : 'bx bx-copy'}></i>
-                    <span>
-                      {copiedCode === selectedItem.validation
-                        ? t('timeline.copied_code')
-                        : `${t('timeline.tooltip.validation_code')} ${selectedItem.validation}`}
-                    </span>
-                  </button>
-                )}
-
-                {selectedItem.url && (
-                  <a
-                    href={selectedItem.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className={styles.certLink}
-                  >
-                    <span>{t('timeline.tooltip.certificate')}</span>
-                    <i className="bx bx-link-external"></i>
-                  </a>
-                )}
-              </div>
-            )}
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </section>
   );
 }
