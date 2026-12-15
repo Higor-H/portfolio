@@ -223,15 +223,37 @@
     ]
   },
   "highlights": {
-    "kicker": "DESTAQUES",
+    "kicker": "DESTAQUES // RECONHECIMENTOS",
     "title": "Em",
     "span": "Destaque",
-    "subtitle": "Alterne os canais manualmente ou amplie qualquer captura para visualizar os momentos em destaque.",
-    "channel": "CANAL",
-    "auto_on": "Auto ON",
-    "auto_off": "Pausado",
-    "zoom_hint": "Clique na tela para ampliar",
-    "close_zoom": "Fechar visualização"
+    "subtitle": "Premiações e marcos conquistados na Universidade Atitus durante minha trajetória em Ciência da Computação.",
+    "rig_tag": "ARQUIVO DE PREMIAÇÕES // UNIVERSIDADE ATITUS",
+    "zoom_hint": "Clique para ampliar",
+    "close_zoom": "Fechar visualização",
+    "demo_day": {
+      "badge": "CLAYDOCS • TCC DEMO DAY",
+      "press_kicker": "ATITUS.EDU.BR // MATÉRIA OFICIAL",
+      "stamp": "PRÊMIO DE DESTAQUE",
+      "press_headline": "1ª Edição • Atitus Demo Day",
+      "stat_students_val": "122",
+      "stat_students_label": "Estudantes",
+      "stat_startups_val": "27",
+      "stat_startups_label": "Startups",
+      "stat_award_val": "TCC",
+      "stat_award_label": "Premiado",
+      "title": "ClayDocs — Prêmio de Destaque no Atitus Demo Day",
+      "description": "No meu TCC, desenvolvemos o ClayDocs — uma solução com IA para geração e atualização automática de documentação de software a partir de alterações no GitHub — que conquistou o prêmio de destaque na 1ª edição do Atitus Demo Day (122 estudantes e 27 startups).",
+      "cta_product": "Acessar ClayDocs",
+      "cta": "Ler matéria na Atitus"
+    },
+    "best_student": {
+      "badge": "HONRARIA ACADÊMICA",
+      "title": "Melhor Aluno — Nanodegree Estratégia e Inovação Tecnológica",
+      "description": "Reconhecimento concedido pela Universidade Atitus pela dedicação e desempenho de excelência na formação em Ciência da Computação, com competência técnica, protagonismo e visão de futuro para transformar o mercado de tecnologia.",
+      "cta_post": "Ver publicação no LinkedIn",
+      "cta": "Ampliar foto do troféu",
+      "alt": "Troféu de Melhor Aluno do Nanodegree Estratégia e Inovação Tecnológica concedido a Higor Milani pela Universidade Atitus"
+    }
   },
   "contact": {
     "kicker": "TERMINAL POSTAL // SINAL ABERTO",

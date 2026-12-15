@@ -223,15 +223,37 @@
     ]
   },
   "highlights": {
-    "kicker": "HIGHLIGHTS",
+    "kicker": "HIGHLIGHTS // AWARDS",
     "title": "Featured",
     "span": "Highlights",
-    "subtitle": "Switch broadcast channels manually or click any screen to inspect full-size highlight snapshots.",
-    "channel": "CH",
-    "auto_on": "Auto ON",
-    "auto_off": "Paused",
-    "zoom_hint": "Click screen to enlarge",
-    "close_zoom": "Close preview"
+    "subtitle": "Awards and milestones earned at Atitus University during my Computer Science journey.",
+    "rig_tag": "AWARDS ARCHIVE // ATITUS UNIVERSITY",
+    "zoom_hint": "Click to enlarge",
+    "close_zoom": "Close preview",
+    "demo_day": {
+      "badge": "CLAYDOCS • CAPSTONE DEMO DAY",
+      "press_kicker": "ATITUS.EDU.BR // OFFICIAL NEWS",
+      "stamp": "HIGHLIGHT AWARD",
+      "press_headline": "1st Edition • Atitus Demo Day",
+      "stat_students_val": "122",
+      "stat_students_label": "Students",
+      "stat_startups_val": "27",
+      "stat_startups_label": "Startups",
+      "stat_award_val": "TCC",
+      "stat_award_label": "Awarded",
+      "title": "ClayDocs — Highlight Award at Atitus Demo Day",
+      "description": "For my capstone project (TCC), our team built ClayDocs — an AI-powered tool that automatically generates and updates software documentation from GitHub changes — winning the Highlight Award at the 1st edition of Atitus Demo Day (122 students and 27 startups).",
+      "cta_product": "Visit ClayDocs",
+      "cta": "Read Atitus article"
+    },
+    "best_student": {
+      "badge": "ACADEMIC HONOR",
+      "title": "Top Student — Strategy & Technological Innovation Nanodegree",
+      "description": "Awarded by Atitus University in recognition of dedication, academic excellence, technical proficiency, leadership, and forward-looking vision in Computer Science.",
+      "cta_post": "View LinkedIn post",
+      "cta": "Enlarge trophy photo",
+      "alt": "Top Student Trophy in Strategy and Technological Innovation Nanodegree awarded to Higor Milani by Atitus University"
+    }
   },
   "contact": {
     "kicker": "POSTAL TERMINAL // OPEN SIGNAL",
