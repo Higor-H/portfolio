@@ -152,10 +152,10 @@
     }
   },
   "portfolio": {
-    "kicker": "SOLARPUNK WORKSHOP // LOCKERS #01–#06",
+    "kicker": "Side projects, experiences, and more.",
     "title": "My",
     "span": "Projects",
-    "subtitle": "Each workshop locker holds a core branch of my craft. Click any door to open repositories, folders, and zines.",
+    "subtitle": "Projects, experiences, technology experiments, freelance work, and much more. Explore my work and the areas I study.",
     "open_locker": "Open Project",
     "download_pdf": "Download PDF",
     "items": [
@@ -223,7 +223,7 @@
     ]
   },
   "highlights": {
-    "kicker": "BROADCAST DECK // CRT MONITORS",
+    "kicker": "HIGHLIGHTS",
     "title": "Featured",
     "span": "Highlights",
     "subtitle": "Switch broadcast channels manually or click any screen to inspect full-size highlight snapshots.",

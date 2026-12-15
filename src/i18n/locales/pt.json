@@ -152,10 +152,10 @@
     }
   },
   "portfolio": {
-    "kicker": "OFICINA SOLARPUNK // ARMÁRIOS #01–#06",
+    "kicker": "Side projects, experiências e mais",
     "title": "Meus",
     "span": "Projetos",
-    "subtitle": "Cada porta de armário guarda uma vertente prática do meu trabalho. Clique para acessar repositórios, pastas e portfólios.",
+    "subtitle": "Projetos, experiências, teste de tecnologias, freelancers e muito mais, vejo um pouco do meu trabalho e minhas áreas de estudo.",
     "open_locker": "Abrir Projeto",
     "download_pdf": "Baixar PDF",
     "items": [
@@ -223,7 +223,7 @@
     ]
   },
   "highlights": {
-    "kicker": "ESTAÇÃO DE TRANSMISSÃO // MONITORES CRT",
+    "kicker": "DESTAQUES",
     "title": "Em",
     "span": "Destaque",
     "subtitle": "Alterne os canais manualmente ou amplie qualquer captura para visualizar os momentos em destaque.",
