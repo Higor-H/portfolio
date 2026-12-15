@@ -27,8 +27,8 @@ const Contato = () => {
 
         <div className={styles.stationVisual}>
           <img
-            src="/img/Solarpunk/flying_tram.jpg"
-            alt="Solarpunk Sky-Bus & Yellow Postal Mailbox Terminal"
+            src="/img/Solarpunk/tech_keycaps_mosaic.jpg"
+            alt="Mosaico de teclas mecânicas com tecnologias: Java, Databricks, QA, Python, Cloud, SQL, AI e HM-OS"
             loading="lazy"
           />
           <DieCutSticker id="crt-buddy" rotate={-7} className={styles.botSticker} />
