@@ -516,33 +516,71 @@ export const STICKER_CATALOG = [
     category: 'tech',
     aspect: 'square',
     renderSvg: () => (
-      <svg viewBox="0 0 130 130" aria-hidden="true">
+      <svg viewBox="0 0 140 132" aria-hidden="true">
+        {/* Jagged Cream Die-Cut Paper */}
         <path
-          d="M16 22 L65 10 L114 22 L120 76 L96 118 L34 118 L10 76 Z"
+          d="M16 24 L46 10 L96 12 L124 28 L128 74 L106 118 L34 120 L12 80 Z"
           fill="#f4efe4"
           stroke="#16100e"
           strokeWidth="3.2"
           strokeLinejoin="round"
         />
-        {/* Sunburst Red Rays */}
-        <polygon points="65,64 16,24 38,14" fill="#dc2626" opacity="0.88" />
-        <polygon points="65,64 92,14 114,24" fill="#dc2626" opacity="0.88" />
-        <polygon points="65,64 10,64 16,42" fill="#dc2626" opacity="0.88" />
-        <polygon points="65,64 114,42 120,64" fill="#dc2626" opacity="0.88" />
-        {/* Tux Penguin */}
-        <g stroke="#16100e" strokeWidth="2.4" strokeLinejoin="round">
-          <ellipse cx="65" cy="60" rx="22" ry="27" fill="#18181b" />
-          <ellipse cx="65" cy="66" rx="14" ry="18" fill="#ffffff" />
-          <circle cx="58" cy="44" r="3.5" fill="#ffffff" />
-          <circle cx="72" cy="44" r="3.5" fill="#ffffff" />
-          <circle cx="58" cy="44" r="1.4" fill="#16100e" stroke="none" />
-          <circle cx="72" cy="44" r="1.4" fill="#16100e" stroke="none" />
-          <polygon points="59,49 71,49 65,56" fill="#f59e0b" />
-          <ellipse cx="52" cy="84" rx="9" ry="5" fill="#f59e0b" />
-          <ellipse cx="78" cy="84" rx="9" ry="5" fill="#f59e0b" />
+        {/* Crimson Sunburst Rays */}
+        <polygon points="70,66 19,26 42,14" fill="#dc2626" opacity="0.88" />
+        <polygon points="70,66 56,12 84,12" fill="#dc2626" opacity="0.88" />
+        <polygon points="70,66 98,14 121,28" fill="#dc2626" opacity="0.88" />
+        <polygon points="70,66 14,66 17,42" fill="#dc2626" opacity="0.88" />
+        <polygon points="70,66 123,44 125,68" fill="#dc2626" opacity="0.88" />
+        <HalftoneCluster x={20} y={76} cols={3} rows={2} color="#dc2626" opacity={0.28} />
+        {/* Checkered Racing Corner Accent Bottom-Right */}
+        <g fill="#16100e" opacity="0.9">
+          <rect x="94" y="88" width="7" height="7" />
+          <rect x="108" y="88" width="7" height="7" />
+          <rect x="101" y="95" width="7" height="7" />
         </g>
-        <polygon points="20,94 110,92 106,114 24,115" fill="#18181b" stroke="#f4efe4" strokeWidth="1.5" />
-        <text x="65" y="108" textAnchor="middle" fill="#ffffff" fontSize="15" fontFamily="var(--font-marker)">
+        {/* Expressive Hand-Inked Tux Penguin */}
+        <g stroke="#16100e" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+          {/* Flippers / Wings */}
+          <path d="M44 54 C31 58, 28 73, 38 78 C43 79, 46 72, 48 64 Z" fill="#18181b" />
+          <path d="M96 54 C109 58, 112 73, 102 78 C97 79, 94 72, 92 64 Z" fill="#18181b" />
+          {/* Sculpted Body & Head */}
+          <path
+            d="M46 42 C46 21, 94 21, 94 42 C96 52, 99 64, 96 78 C93 90, 82 94, 70 94 C58 94, 47 90, 44 78 C41 64, 44 52, 46 42 Z"
+            fill="#18181b"
+          />
+          {/* Subtle Blue-Slate Back Highlight */}
+          <path d="M51 35 C54 27, 63 25, 68 26" fill="none" stroke="#64748b" strokeWidth="2" opacity="0.6" />
+          {/* Plump Cream-White Belly */}
+          <path
+            d="M52 57 C52 49, 88 49, 88 57 C90 71, 86 88, 70 88 C54 88, 50 71, 52 57 Z"
+            fill="#fffdf7"
+            strokeWidth="2"
+          />
+          {/* Glossy Expressive Eyes + Catchlights */}
+          <ellipse cx="61" cy="40" rx="5.5" ry="7" fill="#ffffff" strokeWidth="2.2" />
+          <ellipse cx="79" cy="40" rx="5.5" ry="7" fill="#ffffff" strokeWidth="2.2" />
+          <circle cx="62" cy="41" r="2.6" fill="#16100e" stroke="none" />
+          <circle cx="78" cy="41" r="2.6" fill="#16100e" stroke="none" />
+          <circle cx="60.8" cy="39" r="1.1" fill="#ffffff" stroke="none" />
+          <circle cx="76.8" cy="39" r="1.1" fill="#ffffff" stroke="none" />
+          {/* Sculpted Golden-Orange Two-Part Beak */}
+          <path d="M60 48 Q70 42 80 48 Q70 55 60 48 Z" fill="#fbbf24" strokeWidth="2.2" />
+          <path d="M63 50 Q70 57 77 50" fill="#f59e0b" strokeWidth="2" />
+          {/* Webbed Golden Feet */}
+          <path d="M44 88 C40 82, 56 80, 62 86 C64 90, 56 94, 48 93 Z" fill="#f59e0b" strokeWidth="2.4" />
+          <path d="M96 88 C100 82, 84 80, 78 86 C76 90, 84 94, 92 93 Z" fill="#f59e0b" strokeWidth="2.4" />
+        </g>
+        {/* Tilted Bold Dark Banner */}
+        <polygon points="22,95 118,90 114,114 26,117" fill="#18181b" stroke="#f4efe4" strokeWidth="2" />
+        <text
+          x="70"
+          y="109"
+          textAnchor="middle"
+          fill="#ffffff"
+          fontSize="16"
+          fontFamily="var(--font-marker)"
+          transform="rotate(-2 70 109)"
+        >
           LINUX
         </text>
       </svg>
@@ -618,71 +656,6 @@ export const STICKER_CATALOG = [
         <polygon points="24,72 156,66 152,96 28,98" fill="#15803d" stroke="#16100e" strokeWidth="2.4" />
         <text x="90" y="88" textAnchor="middle" fill="#ffffff" fontSize="19" fontFamily="var(--font-marker)" transform="rotate(-2 90 88)">
           SELENIUM
-        </text>
-      </svg>
-    ),
-  },
-  {
-    id: 'rest-api',
-    label: 'REST API',
-    category: 'tech',
-    aspect: 'wide',
-    renderSvg: () => (
-      <svg viewBox="0 0 185 118" aria-hidden="true">
-        <path
-          d="M14 22 L76 10 L154 14 L172 48 L160 98 L76 108 L18 98 L10 56 Z"
-          fill="#f4efe4"
-          stroke="#16100e"
-          strokeWidth="3.2"
-          strokeLinejoin="round"
-        />
-        {/* Connecting Blue & Red Plugs */}
-        <g stroke="#16100e" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M16 42 H44" strokeWidth="5" />
-          <rect x="44" y="30" width="26" height="24" rx="5" fill="#2563eb" />
-          <line x1="70" y1="36" x2="80" y2="36" strokeWidth="3.5" />
-          <line x1="70" y1="48" x2="80" y2="48" strokeWidth="3.5" />
-          <path d="M140 42 H168" strokeWidth="5" />
-          <rect x="114" y="30" width="26" height="24" rx="5" fill="#dc2626" />
-          <line x1="104" y1="36" x2="114" y2="36" strokeWidth="3.5" />
-          <line x1="104" y1="48" x2="114" y2="48" strokeWidth="3.5" />
-        </g>
-        {/* Sparks */}
-        <path d="M92 18 V27 M86 58 L90 66 M98 58 L94 66" stroke="#f59e0b" strokeWidth="2.8" strokeLinecap="round" />
-        <polygon points="24,70 160,66 156,96 28,99" fill="#facc15" stroke="#16100e" strokeWidth="2.4" />
-        <text x="92" y="88" textAnchor="middle" fill="#16100e" fontSize="20" fontFamily="var(--font-marker)" transform="rotate(-2 92 88)">
-          REST API
-        </text>
-      </svg>
-    ),
-  },
-  {
-    id: 'cicd',
-    label: 'CI / CD',
-    category: 'tech',
-    aspect: 'wide',
-    renderSvg: () => (
-      <svg viewBox="0 0 185 118" aria-hidden="true">
-        <path
-          d="M14 22 L76 12 L156 14 L172 48 L160 96 L84 106 L18 100 L10 60 Z"
-          fill="#f4efe4"
-          stroke="#16100e"
-          strokeWidth="3.2"
-          strokeLinejoin="round"
-        />
-        <path d="M19 26 L77 17 L151 19 L166 49 L155 91 L84 100 L23 94 L16 59 Z" fill="#1d4ed8" />
-        <KraftTape x={120} y={8} w={26} h={11} rotate={12} />
-        {/* Cyan Infinity Pipeline Loop */}
-        <path
-          d="M52 46 C52 32, 74 32, 92 46 C110 60, 132 60, 132 46 C132 32, 110 32, 92 46 C74 60, 52 60, 52 46 Z"
-          fill="none"
-          stroke="#2dd4bf"
-          strokeWidth="8.5"
-          strokeLinecap="round"
-        />
-        <polygon points="94,37 104,44 93,49" fill="#16100e" />
-        <text x="92" y="88" textAnchor="middle" fill="#ffffff" fontSize="22" fontFamily="var(--font-marker)" transform="rotate(-2 92 88)">
-          CI / CD
         </text>
       </svg>
     ),

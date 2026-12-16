@@ -549,17 +549,23 @@
 }
 
 .stickerStrip {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
   align-items: center;
-  justify-content: space-between;
-  gap: 0.8rem 0.95rem;
-  padding: 0.35rem 0.2rem;
+  justify-items: center;
+  gap: 0.95rem 0.65rem;
+  padding: 0.45rem 0.25rem;
 }
 
 @media (max-width: 1100px) {
   .pillarsBar {
     grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  .stickerStrip {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
 
@@ -589,7 +595,7 @@
   }
 
   .stickerStrip {
-    justify-content: center;
+    grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
   }
 }
 
