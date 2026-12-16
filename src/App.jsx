@@ -35,16 +35,30 @@ const LanguageWrapper = ({ children }) => {
   }, [normalized, i18nInstance.language, i18nInstance]);
 
   useEffect(() => {
-    document.documentElement.lang = i18nInstance.language?.startsWith("en")
-      ? "en"
-      : "pt-BR";
-  }, [i18nInstance.language]);
+    const isEn = i18nInstance.language?.startsWith("en");
+    const langCode = isEn ? "en" : "pt-BR";
+    const pageUrl = `https://higor-milani.dev/${langCode}`;
+    const seoTitle = t("seo.title");
+    const seoDescription = t("seo.description");
 
-  useEffect(() => {
-    const metaDescription = document.querySelector('meta[name="description"]');
-    if (metaDescription) {
-      metaDescription.setAttribute("content", t("seo.description"));
-    }
+    document.documentElement.lang = langCode;
+    document.title = seoTitle;
+
+    const setMeta = (selector, value) => {
+      const el = document.querySelector(selector);
+      if (el && value) el.setAttribute("content", value);
+    };
+
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute("href", pageUrl);
+
+    setMeta('meta[name="description"]', seoDescription);
+    setMeta('meta[property="og:title"]', seoTitle);
+    setMeta('meta[property="og:description"]', seoDescription);
+    setMeta('meta[property="og:url"]', pageUrl);
+    setMeta('meta[property="og:locale"]', isEn ? "en_US" : "pt_BR");
+    setMeta('meta[name="twitter:title"]', seoTitle);
+    setMeta('meta[name="twitter:description"]', seoDescription);
   }, [t, i18nInstance.language]);
 
   if (!normalized) {
