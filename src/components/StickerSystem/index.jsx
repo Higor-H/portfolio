@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { STICKER_CATALOG, TECH_STICKER_IDS } from './stickerArt.jsx';
 import styles from './style.module.css';
@@ -47,8 +47,17 @@ export function DieCutSticker({
 export default function InteractiveStickerLayer({ isOpen, onClose, placedStickers, setPlacedStickers }) {
   const { t } = useTranslation();
   const dragRef = useRef(null);
+  const dragCleanupRef = useRef(null);
   const [draggingId, setDraggingId] = useState(null);
   const [activeTab, setActiveTab] = useState('tech');
+
+  useEffect(() => {
+    return () => {
+      dragCleanupRef.current?.();
+      document.body.style.userSelect = '';
+      document.body.style.webkitUserSelect = '';
+    };
+  }, []);
 
   const addStickerToScreen = (catalogItem) => {
     const vw = window.innerWidth;
@@ -73,36 +82,73 @@ export default function InteractiveStickerLayer({ isOpen, onClose, placedSticker
   };
 
   const handlePointerDown = (e, sticker) => {
+    if (e.button !== undefined && e.button !== 0) return;
+    e.preventDefault();
     e.stopPropagation();
+
+    dragCleanupRef.current?.();
+    window.getSelection()?.removeAllRanges();
+    document.body.style.userSelect = 'none';
+    document.body.style.webkitUserSelect = 'none';
+
     const activeUid = sticker.uid;
-    const startX = e.clientX;
-    const startY = e.clientY;
+    let lastClientX = e.clientX;
+    let lastClientY = e.clientY;
+    const startPageX = e.clientX + window.scrollX;
+    const startPageY = e.clientY + window.scrollY;
     const origX = sticker.x;
     const origY = sticker.y;
 
     setDraggingId(activeUid);
     dragRef.current = activeUid;
 
-    const onMove = (ev) => {
+    const updateStickerPosition = () => {
       if (dragRef.current !== activeUid) return;
-      const dx = ev.clientX - startX;
-      const dy = ev.clientY - startY;
+      const pageX = lastClientX + window.scrollX;
+      const pageY = lastClientY + window.scrollY;
+      const maxX = Math.max(0, document.documentElement.clientWidth - 70);
+      const maxY = Math.max(0, document.documentElement.scrollHeight - 70);
+      const nextX = Math.max(0, Math.min(maxX, origX + (pageX - startPageX)));
+      const nextY = Math.max(0, Math.min(maxY, origY + (pageY - startPageY)));
+
       setPlacedStickers((prev) =>
         prev.map((item) =>
-          item.uid === activeUid ? { ...item, x: origX + dx, y: origY + dy } : item
+          item.uid === activeUid ? { ...item, x: nextX, y: nextY } : item
         )
       );
+    };
+
+    const onMove = (ev) => {
+      if (dragRef.current !== activeUid) return;
+      ev.preventDefault();
+      lastClientX = ev.clientX;
+      lastClientY = ev.clientY;
+      updateStickerPosition();
+    };
+
+    const onScroll = () => {
+      updateStickerPosition();
     };
 
     const onUp = () => {
       setDraggingId(null);
       dragRef.current = null;
+      document.body.style.userSelect = '';
+      document.body.style.webkitUserSelect = '';
       window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('scroll', onScroll);
       window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('pointercancel', onUp);
+      window.removeEventListener('blur', onUp);
+      dragCleanupRef.current = null;
     };
 
+    dragCleanupRef.current = onUp;
     window.addEventListener('pointermove', onMove);
+    window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onUp);
+    window.addEventListener('blur', onUp);
   };
 
   const visibleCatalog =
@@ -121,6 +167,7 @@ export default function InteractiveStickerLayer({ isOpen, onClose, placedSticker
             <div
               key={st.uid}
               onPointerDown={(e) => handlePointerDown(e, st)}
+              onDragStart={(e) => e.preventDefault()}
               className={`${styles.placedSticker} ${styles.size_lg} ${aspectClass} ${
                 draggingId === st.uid ? styles.dragging : ''
               }`}
