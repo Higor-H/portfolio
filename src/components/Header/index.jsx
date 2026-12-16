@@ -51,7 +51,11 @@ const Header = ({
   return (
     <header className={`${styles.headerWrap} ${scrolled ? styles.scrolled : ''}`} id="header">
       <div className={styles.hudBar}>
-        <a href="#home" className={styles.brand}>
+        <a
+          href="#home"
+          className={styles.brand}
+          aria-label={`Higor Milani - ${t('header.home')}`}
+        >
           <span className={styles.archiveBrandMark} aria-hidden="true">
             <span className={styles.hmScript}>HM/</span>
             <span className={styles.archiveOval}>ARCHIVE</span>

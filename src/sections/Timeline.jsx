@@ -217,11 +217,13 @@ function Timeline() {
             )}
           </div>
 
-          <div className={styles.filterDeck} role="tablist">
+          <div className={styles.filterDeck} role="tablist" aria-label="Timeline filters">
             {filterButtons.map((fb) => (
               <button
                 key={fb.key}
                 type="button"
+                role="tab"
+                aria-selected={activeFilter === fb.key}
                 onClick={() => setActiveFilter(fb.key)}
                 className={`${styles.filterPill} ${activeFilter === fb.key ? styles.filterActive : ''}`}
               >
