@@ -1,0 +1,64 @@
+{
+  "specVersion": "0.91",
+  "host": {
+    "displayName": "Higor Milani Portfolio",
+    "identifier": "higor-milani.dev"
+  },
+  "entries": [
+    {
+      "@context": "https://schema.org",
+      "identifier": "urn:air:higor-milani.dev:doc:llms-txt",
+      "displayName": "Higor Milani Portfolio Summary (llms.txt)",
+      "type": "text/markdown",
+      "description": "Structured overview of Higor Milani's education, QA & Full Stack experience, awards (ClayDocs, Top Student), tech stack, and contact links.",
+      "url": "https://higor-milani.dev/llms.txt",
+      "representativeQueries": [
+        "Who is Higor Milani and what is his tech stack?",
+        "What awards or capstone projects has Higor Milani completed?"
+      ],
+      "tags": ["portfolio", "qa", "full-stack", "java", "databricks", "llms-txt"],
+      "updatedAt": "2026-12-15T00:00:00Z"
+    },
+    {
+      "@context": "https://schema.org",
+      "identifier": "urn:air:higor-milani.dev:site:pt-br",
+      "displayName": "Portfolio (Portugues - Brasil)",
+      "type": "text/html",
+      "description": "Portuguese (pt-BR) interactive portfolio with bio, experience timeline, projects, and contact terminal.",
+      "url": "https://higor-milani.dev/pt-BR",
+      "representativeQueries": [
+        "Portfólio de Higor Milani em português",
+        "Experiência em automação de testes, QA e Big Data de Higor Milani"
+      ],
+      "tags": ["portfolio", "pt-BR", "qa", "fullstack"],
+      "updatedAt": "2026-12-15T00:00:00Z"
+    },
+    {
+      "@context": "https://schema.org",
+      "identifier": "urn:air:higor-milani.dev:site:en",
+      "displayName": "Portfolio (English)",
+      "type": "text/html",
+      "description": "English (en) interactive portfolio showcasing QA & Test Automation, Full Stack engineering, awards, and contact details.",
+      "url": "https://higor-milani.dev/en",
+      "representativeQueries": [
+        "Higor Milani English portfolio",
+        "Higor Milani Computer Science resume and projects"
+      ],
+      "tags": ["portfolio", "en", "qa", "fullstack"],
+      "updatedAt": "2026-12-15T00:00:00Z"
+    },
+    {
+      "@context": "https://schema.org",
+      "identifier": "urn:air:higor-milani.dev:index:sitemap",
+      "displayName": "XML Sitemap",
+      "type": "application/xml",
+      "description": "Multilingual XML sitemap with hreflang alternates for the portfolio.",
+      "url": "https://higor-milani.dev/sitemap.xml",
+      "representativeQueries": [
+        "List all canonical URLs on higor-milani.dev"
+      ],
+      "tags": ["sitemap", "seo", "hreflang"],
+      "updatedAt": "2026-12-15T00:00:00Z"
+    }
+  ]
+}

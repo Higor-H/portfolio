@@ -1,0 +1,36 @@
+# Higor Milani - Portfolio
+
+> Official interactive portfolio of Higor Milani, Computer Science graduate from Universidade Atitus (Brazil), Test Automation & QA Engineer, and Full Stack Developer. Features projects, academic background, certifications, awards, and contact channels in Portuguese (`pt-BR`) and English (`en`).
+
+## Portfolio Versions
+
+- [Portfolio (Portuguese - Brazil)](https://higor-milani.dev/pt-BR): Primary Portuguese version (`pt-BR`) with home hero, interactive HM-OS 3D CRT-Bot & Linux terminal, About Me, Chronological Experience & Timeline, Awards, and Contact.
+- [Portfolio (English)](https://higor-milani.dev/en): Complete English version (`en`) with localized biography, experience records, projects, awards, and contact links.
+
+## Education & Experience
+
+- [Universidade Atitus](https://www.atitus.edu.br/): Bachelor's degree in Computer Science (2023-2026) and Nanodegree certifications in Full Stack Development, Cloud Architecture, Software Engineering, AI/ML & Big Data, and Strategy & Technological Innovation.
+- **Test Automation Engineer - Spread Tecnologia (2024-Present)**: Java test automation for Big Data pipelines (ETL/ELT validation in Databricks), functional and performance testing, DDT/BDD, Shift-Left practices, Azure, Spark, and SQL databases.
+- **Backend Test Automation Intern - Compass UOL (2023)**: Scholarship program focused on Java backend REST API test automation (REST-Assured), Scrum, and GitLab QA documentation.
+
+## Featured Projects & Awards
+
+- [ClayDocs (Atitus Demo Day Highlight Award)](https://www.claydocs.com.br/): AI-powered software documentation product developed as Higor's Computer Science capstone project (TCC), awarded at the 1st edition of Atitus Demo Day.
+- [Atitus Demo Day Official News Article](https://www.atitus.edu.br/Noticia/em-sua-primeira-edicao-atitus-demo-day-reune-122-estudantes-e-apresenta-27-startups): Official Universidade Atitus report covering 122 students and 27 startups presented at the 1st Demo Day.
+- [Top Student Award - Strategy & Technological Innovation Nanodegree](https://lnkd.in/p/dKSSjXHq): Academic excellence recognition awarded by Universidade Atitus.
+
+## Core Tech Stack
+
+- **Languages & Backend**: Java, Spring Boot, Python, Node.js, C (Arduino/Embedded)
+- **Frontend & Design**: React, HTML5, CSS3, JavaScript, TypeScript, UI/UX (Figma)
+- **QA & Automation**: REST-Assured, Selenium, Playwright, BDD, DDT, JUnit, CI/CD
+- **Data, Cloud & Security**: Databricks, Apache Spark, PostgreSQL, SQL, AWS, Google Cloud Platform (GCP), Microsoft Azure, Docker, Linux, Cybersecurity (Hackers do Bem)
+
+## Profiles & Contact
+
+- [GitHub](https://github.com/Higor-H): Open-source repositories and personal code projects.
+- [LinkedIn](https://www.linkedin.com/in/higor-milani/): Full professional timeline, certifications, and recommendations.
+- [Curriculo Lattes (CNPq)](https://busca-cv-lattes.cnpq.br/curriculo/5591306647679626): Official Brazilian academic curriculum.
+- [Linktree](https://linktr.ee/Higor_Milani): Aggregated links and external project folders.
+- [Instagram](https://www.instagram.com/higor.milani/): Social profile.
+- **Email**: milanihigor016@gmail.com

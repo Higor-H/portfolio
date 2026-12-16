@@ -1,77 +1,127 @@
-import { useState, useEffect, useRef } from 'react';
-import styles from "./style.module.css";
-import LanguageSwitcher from "../LanguageSwitcher/index.jsx";
-import { useTranslation } from "react-i18next";
+import { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
+import LanguageSwitcher from '../LanguageSwitcher/index.jsx';
+import styles from './style.module.css';
 
-const Header = () => {
-    const [isMenuOpen, setIsMenuOpen] = useState(false);
-    const headerRef = useRef(null);
-    const { t } = useTranslation();
+const NAV_IDS = ['home', 'sobre', 'timeline', 'destaques', 'contato'];
 
-    const toggleMenu = () => {
-        setIsMenuOpen(prev => !prev);
+const Header = ({
+  theme = 'night',
+  onToggleTheme,
+  isStickerOpen = false,
+  onToggleStickers,
+  stickerCount = 0,
+}) => {
+  const { t } = useTranslation();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('home');
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 24);
+
+      let current = 'home';
+      for (const id of NAV_IDS) {
+        const el = document.getElementById(id);
+        if (el) {
+          const top = el.offsetTop - 190;
+          if (y >= top) {
+            current = id;
+          }
+        }
+      }
+      setActiveSection(current);
     };
 
-    useEffect(() => {
-        const sections = document.querySelectorAll('section');
-        const navLinks = document.querySelectorAll('header nav a');
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
-        const handleScroll = () => {
-            const top = window.scrollY;
+  const navItems = [
+    { id: 'home', label: t('header.home'), icon: 'bx-home-alt-2' },
+    { id: 'sobre', label: t('header.about'), icon: 'bx-user' },
+    { id: 'timeline', label: t('header.timeline'), icon: 'bx-briefcase-alt-2' },
+    { id: 'destaques', label: t('header.highlights'), icon: 'bx-star' },
+    { id: 'contato', label: t('header.contact'), icon: 'bx-envelope' },
+  ];
 
-            sections.forEach((sec) => {
-                const offset = sec.offsetTop - 150;
-                const height = sec.offsetHeight;
-                const id = sec.getAttribute('id');
+  return (
+    <header className={`${styles.headerWrap} ${scrolled ? styles.scrolled : ''}`} id="header">
+      <div className={styles.hudBar}>
+        <a
+          href="#home"
+          className={styles.brand}
+          aria-label={`Higor Milani - ${t('header.home')}`}
+        >
+          <span className={styles.archiveBrandMark} aria-hidden="true">
+            <span className={styles.hmScript}>HM/</span>
+            <span className={styles.archiveOval}>ARCHIVE</span>
+          </span>
+          <div className={styles.brandMeta}>
+            <span className={styles.brandName}>HIGOR MILANI</span>
+            <span className={styles.brandSub}>{t('header.brand_subtitle')}</span>
+          </div>
+        </a>
 
-                if (top >= offset && top < offset + height) {
-                    navLinks.forEach(link => link.classList.remove('ativa'));
+        <nav className={`${styles.nav} ${isMenuOpen ? styles.navOpen : ''}`} aria-label="Primary">
+          {navItems.map((item) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              className={`${styles.navLink} ${activeSection === item.id ? styles.active : ''}`}
+              onClick={() => setIsMenuOpen(false)}
+            >
+              <i className={`bx ${item.icon}`} aria-hidden="true"></i>
+              <span>{item.label}</span>
+            </a>
+          ))}
+        </nav>
 
-                    const activeLink = document.querySelector(
-                        `header nav a[href*='${id}']`
-                    );
+        <div className={styles.controls}>
+          <a href="#contato" className={styles.availPill}>
+            <span className={styles.availDot} aria-hidden="true" />
+            <span>{t('header.available')}</span>
+          </a>
 
-                    activeLink?.classList.add('ativa');
-                }
-            });
+          <button
+            type="button"
+            onClick={onToggleStickers}
+            className={`${styles.iconBtn} ${isStickerOpen ? styles.toolActive : ''}`}
+            aria-label={t('hud.sticker_drawer_title')}
+            title={t('hud.sticker_drawer_title')}
+          >
+            <i className="bx bxs-sticker"></i>
+            {stickerCount > 0 && <b className={styles.countBadge}>{stickerCount}</b>}
+          </button>
 
-            if (headerRef.current) {
-                headerRef.current.classList.toggle(
-                    styles.header_shadow,
-                    window.scrollY > 100
-                );
-            }
-        };
+          <LanguageSwitcher />
 
-        window.addEventListener('scroll', handleScroll);
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            className={styles.themeBtn}
+            aria-label={t('hud.biome_toggle_label')}
+            title={t('hud.biome_toggle_label')}
+          >
+            <i className={theme === 'night' ? 'bx bx-sun' : 'bx bx-moon'}></i>
+          </button>
 
-        return () => {
-            window.removeEventListener('scroll', handleScroll);
-        };
-    }, []);
-
-    return (
-        <header ref={headerRef} className={styles.header} id="header">
-            <a href="#" className={styles.logo}>Portfolio</a>
-
-            <nav className={isMenuOpen ? "navbar ativa" : "navbar"}>
-                <a href="#home" className="ativa">{t('header.home')}</a>
-                <a href="#sobre">{t('header.about')}</a>
-                <a href="#timeline">{t('header.timeline')}</a>
-                <a href="#portfolio">{t('header.portfolio')}</a>
-                <a href="#destaques">{t('header.highlights')}</a>
-                <a href="#contato">{t('header.contact')}</a>
-            </nav>
-
-            <LanguageSwitcher />
-
-            <div id="menuicon" className="menuicon">
-                <span onClick={toggleMenu}>
-                    <i className={isMenuOpen ? "bx bx-x" : "bx bx-menu"}></i>
-                </span>
-            </div>
-        </header>
-    );
+          <button
+            type="button"
+            className={styles.menuBtn}
+            onClick={() => setIsMenuOpen((prev) => !prev)}
+            aria-label="Toggle Menu"
+            aria-expanded={isMenuOpen}
+          >
+            <i className={isMenuOpen ? 'bx bx-x' : 'bx bx-menu'}></i>
+          </button>
+        </div>
+      </div>
+    </header>
+  );
 };
 
 export default Header;

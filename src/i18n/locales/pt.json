@@ -1,22 +1,86 @@
 {
   "seo": {
-    "description": "Sou Higor Milani, sou estudante da ATITUS, Automatizador de Testes e QA, além disso sou programador Fullstack, entusiasta de Cibersegurança, ML/IA e Big Data."
+    "title": "Higor Milani | QA & Automação de Testes, Desenvolvedor Full Stack",
+    "description": "Portfólio de Higor Milani, graduado em Ciências da Computação pela Universidade Atitus. Automatizador de Testes e QA, Desenvolvedor Full Stack, entusiasta de Big Data, Cibersegurança e Inteligência Artificial."
+  },
+  "hud": {
+    "solar_power": "98% SOLAR",
+    "biome_day": "Sol",
+    "biome_night": "Vagalume",
+    "biome_toggle_label": "Alternar entre modo Dia Solar e Noite Bio-Luminescente",
+    "sticker_btn": "Adesivos",
+    "sticker_drawer_title": "Cartela de Adesivos Tech & Street",
+    "sticker_drawer_hint": "Clique em um adesivo para colar na tela (arraste para mover ou dê duplo clique para remover)",
+    "sticker_clear": "Limpar colados",
+    "sticker_count": "{{count}} na tela",
+    "tab_tech": "Tech Stack",
+    "tab_street": "Street & Arte",
+    "tab_all": "Todos"
   },
   "header": {
-    "home": "Home",
+    "brand_subtitle": "PORTFÓLIO",
+    "home": "Início",
     "about": "Sobre",
-    "timeline": "Linha do Tempo",
-    "portfolio": "Portfolio",
+    "timeline": "Experiência",
+    "portfolio": "Projetos",
     "highlights": "Destaques",
-    "contact": "Contato"
+    "contact": "Contato",
+    "available": "Disponível para oportunidades"
   },
   "home": {
+    "badge": "PORTFÓLIO",
+    "sticky_note": "Máquinas, código & natureza em harmonia 🌱",
     "greeting": "Olá, meu nome é",
-    "role_intro": "E atuo como",
-    "description": "Estudante de Ciências da Computação na ATITUS, apaixonado por tecnologia e desenvolvimento de software. Atuo com QA, automação de testes e desenvolvimento Full Stack, além de explorar áreas como Big Data, cibersegurança e inteligência artificial, sempre integrando diferentes conhecimentos em meus projetos.",
-    "download_cv": "Download CV",
-    "curriculum_file" : "Currículo-Higor_Milani.pdf",
-    "curriculum_name" : "Currículo - Higor Milani",
+    "role_intro": "Atuando como",
+    "description": "Graduado em Ciências da Computação pela Universidade Atitus, atuo como Automatizador de testes e QA, também realizo serviços sobre demanda periodicamente. Também atuo com desenvolvimento Full Stack, além de explorar áreas como Big Data, cibersegurança e inteligência artificial, sempre integrando diferentes conhecimentos em meus projetos.",
+    "description_prefix": "Graduado em ",
+    "description_bold1": "Ciências da Computação",
+    "description_mid": " pela ",
+    "description_bold2": "Universidade Atitus",
+    "description_suffix": ", atuo como Automatizador de testes e QA, também realizo serviços sobre demanda periodicamente.",
+    "description_p2": "Também atuo com desenvolvimento Full Stack, além de explorar áreas como Big Data, cibersegurança e inteligência artificial, sempre integrando diferentes conhecimentos em meus projetos.",
+    "view_projects": "Ver Projetos",
+    "download_cv": "Baixar Currículo (PDF)",
+    "explore_btn": "Abrir Armários de Projetos",
+    "station_banner": "BOX.SH",
+    "tech_stickers_title": "ADESIVOS TECH // CLIQUE PARA COLAR NA TELA",
+    "open_sticker_pack": "Abrir Cartela",
+    "toggle_3d": "Modo 3D Interativo",
+    "toggle_art": "Estação Ilustrada",
+    "curriculum_file": "Currículo-Higor_Milani.pdf",
+    "curriculum_name": "Currículo - Higor Milani",
+    "bot_label": "UNIDADE CRT-BOT // LOW-POLY 3D INTERATIVO",
+    "bot_hint": "Arraste para girar a ilha 3D • Clique nos botões do terminal!",
+    "bot_btn_mood": "Trocar Expressão",
+    "bot_btn_water": "Regar Musgo 🌱",
+    "bot_btn_start": "PRESS START",
+    "bot_status_happy": "SISTEMA FELIZ // FOTOSSÍNTESE 100%",
+    "bot_status_code": "COMPILANDO IDEIAS // ZERO BUGS!",
+    "bot_status_water": "FLORA CRESCENDO! +12% OXIGÊNIO",
+    "bot_status_love": "CAFÉ + GATOS + CÓDIGO = PERFEIÇÃO",
+    "terminal_injection_warning": "Boa tentativa, sem injections aqui ;)",
+    "pillars": [
+      {
+        "icon": "code",
+        "title": "Desenvolvimento",
+        "subtitle": "Full Stack e arquiteturas modernas"
+      },
+      {
+        "icon": "shield",
+        "title": "Qualidade (QA)",
+        "subtitle": "Testes, automação e confiabilidade"
+      },
+      {
+        "icon": "data",
+        "title": "Dados & IA",
+        "subtitle": "Big Data, análise e inteligência artificial"
+      },
+      {
+        "icon": "lock",
+        "title": "Cibersegurança",
+        "subtitle": "Segurança de aplicações, boas práticas e proteção de dados"
+      }
+    ],
     "roles": [
       "Full Stack Developer",
       "QA Engineer",
@@ -29,13 +93,24 @@
       "github": "Link para o GitHub de Higor Milani",
       "linktree": "Link para o Linktree de Higor Milani",
       "instagram": "Link para o Instagram de Higor Milani",
-      "linkedin": "Link para o GitHub de Higor Milani"
+      "linkedin": "Link para o LinkedIn de Higor Milani"
     }
-
   },
   "about": {
+    "kicker": "MURAL DE CORTIÇA // BIOGRAFIA & OFÍCIO",
+    "masthead_tag": "PORTFÓLIO PESSOAL",
+    "sheet_kicker": "// SOBRE MIM",
     "title": "Sobre",
     "span": "mim!",
+    "location": "Brasil",
+    "polaroid_caption": "Higor Milani • Brasil",
+    "sticky_loves": "Tecnologia, poesia, arte, café & gatos",
+    "sticky_focus": "ATITUS • Ciência da Computação",
+    "areas_badge": "ÁREAS DE INTERESSE",
+    "areas_subtitle": "Projetos, estudos e experimentos nas áreas que mais me inspiram.",
+    "view_projects_btn": "Ver projetos",
+    "specialties_title": "Cartões Pregados no Mural (Clique para ler)",
+    "close_modal": "Fechar nota",
     "typed_text": [
       "Gosto de trabalhar em equipe",
       "Comunicativo",
@@ -44,88 +119,156 @@
       "Adaptável e flexível",
       "Pensamento crítico"
     ],
-    "description": "Sou Higor Milani, tenho {{age}} anos e curso Ciências da Computação na ATITUS, tento sempre abraçar o diferente, gosto de aprender e vivenciar coisas novas, sempre que aprendo algo novo eu tento implementar ou fazer algo útil com esse conhecimento. Eu amo tecnologia, poesia, arte, café e gatos.",
+    "description": "Olá! Sou Higor Milani, tenho {{age}} anos e sou formado em Ciência da Computação pela Universidade Atitus.\n\nSou uma pessoa curiosa, apaixonada por tecnologia e inovação. Gosto de aprender, explorar novas ideias e vivenciar diferentes experiências. Sempre que aprendo algo novo, busco colocar esse conhecimento em prática, seja criando algo do zero ou melhorando algo que já existe.\n\nAlém da tecnologia, amo poesia, arte, café e, é claro, gatos.\n\nAcredito que trabalhar em equipe torna tudo mais interessante. Gosto de compartilhar conhecimentos, ouvir diferentes perspectivas e construir coisas junto com outras pessoas. Afinal, sempre temos algo a ensinar e muito a aprender uns com os outros.",
     "popup_title": "Meus",
     "popup_span": "Cursos",
-    "read_more": "Leia mais"
-   },
+    "read_more": "Ler cartão"
+  },
   "timeline": {
+    "kicker": "// REGISTRO CRONOLÓGICO",
     "title": "Minha",
     "span": "Jornada!",
-    "subtitle": "Cursos, trabalhos e formação acadêmica",
-    "linkedin_text": "Veja mais em meu Linkedin:",
+    "subtitle": "Cursos, experiências profissionais, formação acadêmica e reconhecimentos.",
+    "linkedin_text": "Veja o histórico completo no LinkedIn:",
+    "search_placeholder": "Buscar por Java, Cloud, QA, Google, Segurança...",
+    "filter_all": "Todos",
+    "copied_code": "Código copiado!",
+    "copy_code": "Copiar código",
+    "results_count": "{{count}} registros encontrados",
+    "empty_state": "Nenhum registro encontrado para esse filtro.",
+    "clear_filters": "Limpar filtros",
+    "view_cards": "Cards",
+    "view_chart": "Linha do Tempo",
+    "chart_hint": "Clique em qualquer barra para ver detalhes, código de validação e certificado.",
+    "close_detail": "Fechar",
     "legend": {
       "education": "Educação",
       "work": "Trabalho",
       "course": "Cursos",
-      "certification": "Certificados e reconhecimentos"
+      "certification": "Certificados & Honrarias"
     },
     "tooltip": {
       "validation_code": "Código de validação:",
-      "certificate": "Certificado"
+      "certificate": "Ver Certificado"
     }
   },
   "portfolio": {
+    "kicker": "Side projects, experiências e mais",
     "title": "Meus",
     "span": "Projetos",
+    "subtitle": "Projetos, experiências, teste de tecnologias, freelancers e muito mais, vejo um pouco do meu trabalho e minhas áreas de estudo.",
+    "open_locker": "Abrir Projeto",
+    "download_pdf": "Baixar PDF",
     "items": [
       {
         "img": "design.jpg",
+        "code": "LCK-01",
+        "sticker": "UI/UX & ARTE",
+        "sticker2": "PDF ZINE",
+        "accent": "yellow",
         "title": "Design",
-        "description": "Exemplos de design feitos por mim.",
+        "description": "Identidades visuais, composições gráficas, interfaces no Figma e peças autorais feitas sob medida.",
         "url": "/img/Meus_Designs.pdf",
         "download": "Meus Designs"
       },
       {
         "img": "progamacao.jpg",
+        "code": "LCK-02",
+        "sticker": "GITHUB",
+        "sticker2": "JAVA • PYTHON • JS",
+        "accent": "blue",
         "title": "Programação",
-        "description": "Meu perfil no Github com projetos.",
+        "description": "Repositórios, sistemas Full Stack, automações, APIs e experimentos de engenharia de software no GitHub.",
         "url": "https://github.com/Higor-H"
       },
       {
         "img": "projetos.jpg",
+        "code": "LCK-03",
+        "sticker": "MULTI-LAB",
+        "sticker2": "SOLUÇÕES",
+        "accent": "green",
         "title": "Desenvolvimento de projetos",
-        "description": "Alguns projetos na mais diversas áreas.",
+        "description": "Acervo multidisciplinar reunindo protótipos, estudos aplicados, dados e entregas acadêmicas e práticas.",
         "url": "https://drive.google.com/drive/folders/1sGX-tHFoBiXg-cmX9VYfRX8Fc42pSY9A?usp=sharing"
       },
       {
         "img": "artigos.jpg",
+        "code": "LCK-04",
+        "sticker": "ESCRITA",
+        "sticker2": "PESQUISA",
+        "accent": "coral",
         "title": "Artigos",
-        "description": "Alguns artigos e escritas sobre diversos assuntos.",
+        "description": "Artigos técnicos, reflexões, documentações e textos autorais explorando computação, ciência e sociedade.",
         "url": "https://drive.google.com/drive/folders/1eXaUf3gizhU_h3i712MHS4PV0vgZss87?usp=sharing"
       },
       {
         "img": "testes.jpg",
+        "code": "LCK-05",
+        "sticker": "QA & SPRINT",
+        "sticker2": "REST-ASSURED",
+        "accent": "purple",
         "title": "Testes, Automatização e QA",
-        "description": "Minha jornada na Compass UOL.",
+        "description": "Planos de teste, Sprints ágeis, automação de APIs em Java e garantia de qualidade documentados no GitLab.",
         "url": "https://gitlab.com/higor_sprints"
       },
       {
         "img": "hardware.jpg",
+        "code": "LCK-06",
+        "sticker": "ARDUINO & C",
+        "sticker2": "MAKER / IOT",
+        "accent": "teal",
         "title": "Arduino e hardware",
-        "description": "Meus projetos com o arduino, e linguagem C.",
+        "description": "Circuitos eletrônicos, sensores, microcontroladores Arduino e programação embarcada em linguagem C.",
         "url": "https://drive.google.com/drive/folders/1gkrOFtNQmk66OhA0RmXxzrv7UQW3wq_w?usp=sharing"
       }
     ]
   },
   "highlights": {
-    "span": "Destaques"
+    "kicker": "DESTAQUES // RECONHECIMENTOS",
+    "title": "Em",
+    "span": "Destaque",
+    "subtitle": "Premiações e marcos conquistados na Universidade Atitus durante minha trajetória em Ciência da Computação.",
+    "rig_tag": "ARQUIVO DE PREMIAÇÕES // UNIVERSIDADE ATITUS",
+    "zoom_hint": "Clique para ampliar",
+    "close_zoom": "Fechar visualização",
+    "demo_day": {
+      "badge": "CLAYDOCS • TCC DEMO DAY",
+      "press_kicker": "ATITUS.EDU.BR // MATÉRIA OFICIAL",
+      "stamp": "PRÊMIO DE DESTAQUE",
+      "press_headline": "1ª Edição • Atitus Demo Day",
+      "stat_students_val": "122",
+      "stat_students_label": "Estudantes",
+      "stat_startups_val": "27",
+      "stat_startups_label": "Startups",
+      "stat_award_val": "TCC",
+      "stat_award_label": "Premiado",
+      "title": "ClayDocs — Prêmio de Destaque no Atitus Demo Day",
+      "description": "No meu TCC, desenvolvemos o ClayDocs — uma solução com IA para geração e atualização automática de documentação de software a partir de alterações no GitHub — que conquistou o prêmio de destaque na 1ª edição do Atitus Demo Day (122 estudantes e 27 startups).",
+      "cta_product": "Acessar ClayDocs",
+      "cta": "Ler matéria na Atitus"
+    },
+    "best_student": {
+      "badge": "HONRARIA ACADÊMICA",
+      "title": "Melhor Aluno — Nanodegree Estratégia e Inovação Tecnológica",
+      "description": "Reconhecimento concedido pela Universidade Atitus pela dedicação e desempenho de excelência na formação em Ciência da Computação, com competência técnica, protagonismo e visão de futuro para transformar o mercado de tecnologia.",
+      "cta_post": "Ver publicação no LinkedIn",
+      "cta": "Ampliar foto do troféu",
+      "alt": "Troféu de Melhor Aluno do Nanodegree Estratégia e Inovação Tecnológica concedido a Higor Milani pela Universidade Atitus"
+    }
   },
   "contact": {
+    "kicker": "TERMINAL POSTAL // SINAL ABERTO",
     "title": "Contate",
     "span": "Me!",
-    "description": "Ficarei feliz em ouvir de você e discutir sobre oportunidades de colaboração. Por favor, utilize os botões abaixo para me contatar por e-mail ou acessar meu perfil no LinkedIn.",
-    "linkedin_btn": "Linkedin",
-    "email_btn": "Email"
+    "description": "Ficarei muito feliz em conversar sobre projetos, tecnologia, QA, Full Stack ou oportunidades de colaboração. Escolha seu canal preferido abaixo!",
+    "linkedin_btn": "Conectar no LinkedIn",
+    "email_btn": "Enviar E-mail",
+    "copy_email": "Copiar milanihigor016@gmail.com",
+    "copied_email": "E-mail copiado para a área de transferência!",
+    "status_tag": "DISPONÍVEL PARA CONEXÕES & PROJETOS"
   },
   "footer": {
-    "copyright": "Copyright © 2026. Todos direitos reservados!",
-    "back_to_top": "Voltar para a Home"
-  },
-  "services": {
-    "frontend": {
-      "title": "Front-end Development",
-      "description": "Eu trabalho com HTML, CSS, JavaScript..."
-    }
+    "copyright": "Copyright © 2026 Higor Milani",
+    "back_to_top": "Voltar para o início"
   }
 }

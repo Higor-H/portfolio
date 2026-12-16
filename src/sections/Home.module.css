@@ -1,195 +1,616 @@
-.home_conteiner{
-    height: 69rem;
-    margin-top: 55px;
-}
-.home{
-    display: flex;
-    justify-content: center;
-    align-items: center;
+.heroSection {
+  position: relative;
+  max-width: 1380px;
+  padding-top: 1.8rem;
+  padding-bottom: 2.5rem;
+  overflow: visible;
 }
 
-.home_conteiner h3{
-    font-size: 3.0rem;
-    font-weight: 700;
+.heroGrid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 0.98fr 1.02fr;
+  gap: clamp(1.6rem, 3.2vw, 2.8rem);
+  align-items: center;
 }
 
-.home_conteiner h1{
-    font-size: 4.5rem;
-    font-weight: 700;
-    line-height: 1.3;
-}
-.home_img{
-    width:auto;
-    margin-bottom: 10rem;
-    margin-left: 10rem;
+/* Left Column — Layered Vintage Cotton Paper Sheet */
+.heroPaperStack {
+  position: relative;
 }
 
-.home_img:hover{
-    background-image: url('/img/Home/home_hover.svg');
-    background-repeat: no-repeat;
+.kraftBacking {
+  position: absolute;
+  inset: -8px -10px 8px 10px;
+  background: linear-gradient(145deg, #c79a6b, #a87b4f);
+  border-radius: 3px;
+  transform: rotate(-1.3deg);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.48);
+  z-index: 0;
 }
 
-.home img:hover{
-    opacity: 0;
-    transition: .4s;
-}
-.home_conteiner p{
-    font-size: 1.6rem;
+.heroTape {
+  top: -11px;
+  left: 34px;
+  transform: rotate(-4deg);
 }
 
-.social_media a{
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    width: 4rem;
-    height: 4rem;
-    background: transparent;
-    border: .2rem solid var(--main-color);
-    border-radius: 50%;
-    font-size: 2rem;
-    color: var(--main-color);
-    margin: 3rem 1.5rem 3rem;
+.heroCopy {
+  position: relative;
+  z-index: 2;
+  background-color: var(--paper-cream);
+  background-image:
+    radial-gradient(rgba(90, 72, 48, 0.08) 1px, transparent 1px),
+    linear-gradient(160deg, var(--paper-cream-light) 0%, #e7decb 100%);
+  background-size: 13px 13px, 100% 100%;
+  color: var(--paper-ink);
+  border-radius: 3px;
+  padding: clamp(1.5rem, 3vw, 2.3rem);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
-.social_media a:hover{
-    background: var(--main-color);
-    color: var(--segunda-bg-color);
-    box-shadow: 0 0 2rem var(--main-color);
+.badgeRow {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
 }
 
-.typed_text{
-    position: relative;
-}
-.none{
-    color: var(--transparent-color);
-}
-
-
-/**/
-
-@media (max-width: 960px) { 
-    .home{
-        padding-top: 5rem;
-    }
-    .home_img{
-        width: 100%;
-        margin-left: 5rem;
-    }
+.solarPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.32rem 0.8rem;
+  border-radius: 999px;
+  background: #1f1d1b;
+  color: #eee6d5;
+  font-family: var(--font-pixel);
+  font-size: 0.64rem;
+  letter-spacing: 0.05em;
 }
 
-@media (max-width: 750px) {
-
-    .home_conteiner{
-        height: auto;
-    }
-    .home_conteiner{
-        display: flex;
-        justify-content: center;
-        flex-wrap: wrap;
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .home{
-        flex-direction: column;
-        padding-top: 7rem;
-    }
-
-    .home_conteiner h3{
-        font-size: 3rem;
-    }
-
-    .home_conteiner h1{
-        font-size: 4.5rem;
-    }
-    .home_conteiner p{
-        font-size: 2rem;
-    }
-    .home_img img{
-        width: 40vw;
-        
-    }
-    
-
-    .home_img{
-        width: 40vw;
-
-        margin: auto auto 4rem;
-    }
-
-    .social_media{
-        justify-content: center;
-        text-align: center;
-
-    }
-
-    .social_media a{
-        font-size: 4rem;
-        width: 6rem;
-        height: 6rem;
-        margin: 3.125rem 3.125rem 4.125rem;
-
-
-    }
-
-
-    .home_img img{
-        width: 25rem; 
-        margin-top: 4.2rem; 
-    }
-
-
-    .home_img{
-        width: auto;
-        padding: 0;
-        margin: auto auto 4rem;
-    }
-
-    .home_img{
-        margin-top: 50px;
-    }
-
-    .typedWrapper {
-        line-height: 1.3;
-        min-height: calc(1.3em * 3);
-    }
-
-    
-    
+.solarPill i {
+  color: #ea6a3a;
+  font-size: 0.92rem;
 }
 
-@media (max-width: 610px){
-    .social_media{
-        justify-content: center;
-        text-align: center;
-
-    }
-
-    .social_media a{
-        font-size: 3rem;
-        width: 5rem;
-        height: 5rem;
-        margin: 3rem 3rem 4rem;
-    }
+.onlineDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #6c8376;
 }
 
-@media (max-width: 426px){ 
-    .home_img img{
-        width: 58vw;
-    }
-
-    .home img:hover{
-        opacity: 1;
-    }
-    .home_img:hover{
-        background-image: none;
-    }
-    .social_media a{
-        margin-left: 1rem;
-        margin-right: 1rem;
-    } 
+.archiveCode {
+  font-family: var(--font-pixel);
+  font-size: 0.64rem;
+  color: var(--paper-ink-muted);
+  border: 1.5px solid #292524;
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+  transform: rotate(-3deg);
 }
 
+.greeting {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 1.42rem;
+  color: var(--paper-ink-muted);
+  margin-bottom: 0.1rem;
+}
 
+.nameWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 0.35rem;
+  margin-bottom: 1.15rem;
+}
 
+.neonCatEars {
+  position: absolute;
+  top: -28px;
+  right: 74px;
+  width: 90px;
+  height: 34px;
+  pointer-events: none;
+}
 
+.nameTitle {
+  font-family: 'Barlow Condensed', var(--font-display), sans-serif;
+  font-size: clamp(2.85rem, 4.8vw, 4.25rem);
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  color: var(--paper-ink);
+  position: relative;
+}
+
+.firstName {
+  position: relative;
+  display: inline-block;
+}
+
+.amberUnderline {
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 8px;
+  pointer-events: none;
+}
+
+.neonSun {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  margin-top: 4px;
+  animation: gentleSpin 28s linear infinite;
+}
+
+@keyframes gentleSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.terminalBox {
+  width: 100%;
+  background: #1f1d1b;
+  border-left: 4px solid #d95729;
+  border-radius: 6px;
+  padding: 0.78rem 1.05rem;
+  margin-bottom: 1.15rem;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.rolePrompt {
+  display: block;
+  font-family: var(--font-pixel);
+  font-size: 0.68rem;
+  color: #ced7ca;
+  margin-bottom: 0.25rem;
+}
+
+.typedRow {
+  min-height: 1.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sparkIcon {
+  color: #d95729;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.typedText {
+  font-family: var(--font-pixel);
+  font-size: clamp(0.88rem, 1.32vw, 1.12rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #fbbf24;
+  letter-spacing: -0.01em;
+}
+
+.bioText {
+  border-left: 1.5px solid #292524;
+  padding-left: 0.95rem;
+  font-size: 0.97rem;
+  line-height: 1.65;
+  color: var(--paper-ink-body);
+  max-width: 56ch;
+  margin-bottom: 1.4rem;
+}
+
+.bioText strong {
+  color: var(--paper-ink);
+  font-weight: 700;
+}
+
+.bioText p {
+  margin: 0;
+}
+
+.bioText p + p {
+  margin-top: 0.55rem;
+}
+
+.bioLink {
+  color: var(--paper-ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: #d95729;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  transition: color 0.15s ease;
+}
+
+.bioLink:hover {
+  color: #d95729;
+}
+
+.ctaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-bottom: 1.15rem;
+}
+
+.primaryCta,
+.secondaryCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.78rem 1.35rem;
+  border-radius: 5px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.94rem;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.primaryCta {
+  background: #d95729;
+  color: #f7f3eb;
+  border: 1.5px solid #1c1917;
+  box-shadow: 3px 3px 0 #1c1917;
+}
+
+.primaryCta:hover {
+  transform: translate(-1px, -2px);
+  box-shadow: 5px 5px 0 #1c1917;
+}
+
+.secondaryCta {
+  background: var(--paper-kraft);
+  color: var(--paper-ink);
+  border: 1.5px solid #1c1917;
+  box-shadow: 3px 3px 0 #1c1917;
+}
+
+.secondaryCta:hover {
+  transform: translate(-1px, -2px);
+  background: var(--paper-sage);
+}
+
+.socialStrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.socialLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.36rem 0.72rem;
+  border-radius: 4px;
+  background: #e2d4bc;
+  border: 1px solid rgba(28, 25, 23, 0.24);
+  color: var(--paper-ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.socialLink:hover {
+  background: #1f1d1b;
+  color: #f7f3eb;
+  transform: translateY(-1px);
+}
+
+/* Right Column: 3D Specimen Station in Matte Charcoal Frame */
+.stationVisual {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.stationBanner {
+  position: relative;
+  z-index: 5;
+  align-self: flex-end;
+  width: 88%;
+  margin-bottom: -14px;
+  margin-right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.54rem 0.95rem;
+  background: #232527;
+  border: 1px solid rgba(235, 227, 210, 0.22);
+  border-radius: 6px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+}
+
+.bannerCmd {
+  font-family: var(--font-pixel);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  color: #ebe3d2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cmdCaret {
+  color: #d95729;
+}
+
+.bannerRight {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+
+.statusDots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.statusDots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: block;
+}
+
+.dotGreen {
+  background: #6c8376;
+}
+.dotAmber {
+  background: #e4cfa9;
+}
+.dotGold {
+  background: #d95729;
+}
+
+.visualStage {
+  position: relative;
+  border-radius: 8px;
+  overflow: visible;
+}
+
+.stageDecalTopLeft {
+  position: absolute;
+  top: -20px;
+  left: -14px;
+  z-index: 6;
+}
+
+.stageDecalRight {
+  position: absolute;
+  top: 48px;
+  right: -18px;
+  z-index: 6;
+}
+
+.circuitEdgeAccent {
+  position: absolute;
+  left: -6px;
+  bottom: -6px;
+  width: 110px;
+  height: 36px;
+  border-left: 1.5px solid rgba(217, 87, 41, 0.55);
+  border-bottom: 1.5px solid rgba(217, 87, 41, 0.55);
+  border-bottom-left-radius: 8px;
+  pointer-events: none;
+}
+
+.threeWrap {
+  position: relative;
+  height: 325px;
+  border-radius: 8px;
+  border: 1.5px solid rgba(235, 227, 210, 0.22);
+  background: radial-gradient(circle at 65% 22%, #313537 0%, #202224 55%, #151718 100%);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+[data-theme='day'] .threeWrap {
+  border: 1.5px solid rgba(28, 25, 23, 0.28);
+  background: radial-gradient(circle at 70% 18%, #f3ecdd 0%, #ced7ca 48%, #9fb3a8 100%);
+  box-shadow: 0 18px 36px rgba(28, 25, 23, 0.22);
+}
+
+/* Bottom 4-Column Feature Strip — Index Paper Cards */
+.pillarsBar {
+  position: relative;
+  z-index: 2;
+  margin-top: 2.1rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.9rem;
+}
+
+.pillarItem {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.95rem 1.05rem;
+  background: var(--paper-cream);
+  color: var(--paper-ink);
+  border-radius: 3px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+}
+
+.pillarItem:nth-child(even) {
+  background: var(--paper-kraft);
+}
+
+.pillarIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.pillarIconAmber {
+  background: #d95729;
+  color: #f7f3eb;
+  border: 1.5px solid #1c1917;
+}
+
+.pillarIconEmerald {
+  background: var(--paper-sage);
+  color: #1c1917;
+  border: 1.5px solid #1c1917;
+}
+
+.pillarText h3 {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--paper-ink);
+  line-height: 1.2;
+}
+
+.pillarText p {
+  font-size: 0.78rem;
+  color: var(--paper-ink-body);
+  line-height: 1.35;
+  margin-top: 0.15rem;
+}
+
+/* Tech Stack Street-Graffiti Sticker Wall */
+.techStickerWall {
+  position: relative;
+  z-index: 2;
+  margin-top: 1.35rem;
+  padding: 0.95rem 1.2rem 1.1rem;
+  background: var(--bg-card);
+  border: 1px dashed var(--border-ink);
+  border-radius: 8px;
+  box-shadow: var(--shadow-hard-sm);
+}
+
+.wallHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 0.85rem;
+}
+
+.wallTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-family: var(--font-pixel);
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.wallTitle i {
+  color: #d95729;
+  font-size: 0.95rem;
+}
+
+.openPackBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.34rem 0.82rem;
+  border-radius: 4px;
+  border: 1px solid #d95729;
+  background: #d95729;
+  color: #f7f3eb;
+  font-family: var(--font-pixel);
+  font-size: 0.62rem;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+.openPackBtn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.stickerStrip {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  align-items: center;
+  justify-items: center;
+  gap: 0.95rem 0.65rem;
+  padding: 0.45rem 0.25rem;
+}
+
+@media (max-width: 1100px) {
+  .pillarsBar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  .stickerStrip {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .heroGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .stationBanner {
+    width: 100%;
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .threeWrap {
+    height: 270px;
+  }
+
+  .stageDecalTopLeft {
+    top: -12px;
+    left: -4px;
+  }
+
+  .stageDecalRight {
+    right: -4px;
+  }
+
+  .stickerStrip {
+    grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .typedRow {
+    min-height: 2.85rem;
+  }
+
+  .pillarsBar {
+    grid-template-columns: 1fr;
+  }
+
+  .neonCatEars {
+    top: -24px;
+    right: 54px;
+    width: 78px;
+  }
+}

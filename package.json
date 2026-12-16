@@ -2,7 +2,7 @@
   "homepage": "https://higor-milani.dev/",
   "name": "portfolio-higor-milani",
   "private": true,
-  "version": "2.1.0",
+  "version": "3.0.1",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -10,7 +10,7 @@
     "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist"
+    "deploy": "gh-pages -d dist -t"
   },
   "dependencies": {
     "boxicons": "^2.1.4",
@@ -25,6 +25,7 @@
     "react-router-dom": "^7.11.0",
     "scrollreveal": "^4.0.9",
     "sort-by": "^1.2.0",
+    "three": "^0.187.0",
     "typed.js": "^2.1.0"
   },
   "devDependencies": {

@@ -1,76 +1,207 @@
-.Card_Portfolio{
-    position: relative;
-    border-radius: 2rem;
-    box-shadow: 0 0 2rem var(--bg-color);
-    overflow: hidden;
-    display: flex;
+/* Vintage Archive Dossier Project Cards on Cream & Kraft Paper */
+.lockerDoor {
+  position: relative;
+  background-color: var(--paper-cream);
+  background-image: radial-gradient(rgba(90, 72, 48, 0.075) 1px, transparent 1px);
+  background-size: 12px 12px;
+  color: var(--paper-ink);
+  border-radius: 3px;
+  padding: 1.2rem 1.25rem 1.3rem;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.42);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
 }
 
-.Card_Portfolio img{
-    width: 100%;
-    transition: .5s;
+.lockerDoor:nth-child(even) {
+  background-color: #e6d5b7;
 }
 
-.Card_Portfolio:hover img{
-    transform: scale(1.1);
+.lockerDoor:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 22px 42px rgba(0, 0, 0, 0.55);
 }
 
-.Card_Portfolio_conteiner{
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(rgba(0,0,0,.1), var(--bg-color));
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    text-align: center;
-    padding: 0, 4rem;
-    /* add o hover */
-    transform: translateY(100%);
-    transition: .5s;
+.hinge {
+  position: absolute;
+  right: -4px;
+  width: 6px;
+  height: 24px;
+  background: #44403c;
+  border-radius: 2px;
 }
 
-.Card_Portfolio_conteiner h4{
-    font-size: 3rem;
+.hingeTop {
+  top: 28px;
 }
 
-.Card_Portfolio_conteiner p{
-    font-size: 1.5rem;
-    margin: .3rem 0 2rem;
+.hingeBottom {
+  bottom: 34px;
 }
 
-.Card_Portfolio_conteiner a{
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    width: 6rem;
-    height: 6rem;
-    background: var(--texto-color);
-    border-radius: 20%;
+.lockerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
 }
 
-.Card_Portfolio_conteiner a i {
-    font-size: 3rem;
-    color: var(--segunda-bg-color);
+.numberPlate {
+  background: #1f1d1b;
+  color: #e4cfa9;
+  padding: 0.22rem 0.62rem;
+  border-radius: 3px;
+  font-family: var(--font-pixel);
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
 }
 
-.Card_Portfolio:hover .Card_Portfolio_conteiner{
-    transform: translateY(0);
+.louvers {
+  flex: 1;
+  max-width: 140px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
-@media (max-width: 301px){ 
+.louvers span {
+  display: block;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(28, 25, 23, 0.2);
+}
 
-    .Card_Portfolio_conteiner h4 {
-        font-size: 2.1rem;
-    }
-    .Card_Portfolio_conteiner p {
-        font-size: 1.4rem;
-    }
-    .Card_Portfolio_conteiner a {
-        width: 5rem;
-        height: 5rem;
-    }
-} 
+.windowFrame {
+  position: relative;
+  border-radius: 3px;
+  padding: 4px;
+  background: #f7f3eb;
+  border: 1.5px solid #292524;
+  overflow: visible;
+}
+
+.windowFrame img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 2px;
+  transition: filter 0.2s ease;
+}
+
+.lockerDoor:hover .windowFrame img {
+  filter: contrast(1.05) brightness(1.03);
+}
+
+/* Torn Paper Tape & Stamp Labels on Photo Frame */
+.stickerPrimary,
+.stickerSecondary {
+  position: absolute;
+  padding: 0.28rem 0.72rem;
+  font-family: var(--font-pixel);
+  font-size: 0.6rem;
+  font-weight: 700;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+  z-index: 3;
+  clip-path: polygon(2% 0%, 98% 4%, 100% 52%, 97% 98%, 1% 96%, 0% 48%);
+}
+
+.stickerPrimary {
+  top: -10px;
+  left: 10px;
+  background: #d95729;
+  color: #f7f3eb;
+  transform: rotate(-3deg);
+}
+
+.stickerSecondary {
+  bottom: -10px;
+  right: 12px;
+  background: #1f1d1b;
+  color: #eee6d5;
+  transform: rotate(2.5deg);
+}
+
+.accent_green .stickerSecondary {
+  background: var(--paper-sage);
+  color: #1c1917;
+}
+
+.accent_purple .stickerSecondary {
+  background: #44403c;
+  color: #f7f3eb;
+}
+
+.accent_teal .stickerSecondary {
+  background: var(--paper-sage);
+  color: #1c1917;
+}
+
+.accent_blue .stickerPrimary {
+  background: #1f1d1b;
+  color: #e4cfa9;
+}
+
+.lockerBody {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding-top: 0.25rem;
+}
+
+.lockerBody h3 {
+  font-family: var(--font-display);
+  font-size: 1.24rem;
+  font-weight: 700;
+  color: var(--paper-ink);
+  margin-bottom: 0.4rem;
+}
+
+.lockerBody p {
+  font-size: 0.92rem;
+  line-height: 1.56;
+  color: var(--paper-ink-body);
+  flex: 1;
+  margin-bottom: 1rem;
+}
+
+.lockerFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed rgba(28, 25, 23, 0.22);
+}
+
+.rotaryLock {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #78716c, #292524);
+  border: 1.5px solid #1c1917;
+  flex-shrink: 0;
+}
+
+.openBtn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.62rem 1rem;
+  border-radius: 4px;
+  border: 1.5px solid #1c1917;
+  background: #d95729;
+  color: #f7f3eb;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  box-shadow: 3px 3px 0 #1c1917;
+  transition: transform 0.14s ease, background 0.14s ease;
+}
+
+.openBtn:hover {
+  background: #1f1d1b;
+  transform: translate(-1px, -2px);
+}

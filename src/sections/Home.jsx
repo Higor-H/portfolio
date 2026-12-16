@@ -1,93 +1,322 @@
-import {useEffect, useRef} from 'react';
+import { useEffect, useRef, useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
+import Typed from 'typed.js';
+import SolarpunkScene from '../components/SolarpunkScene';
+import BotTerminal from '../components/BotTerminal';
+import { DieCutSticker, TECH_STICKER_IDS } from '../components/StickerSystem';
+import styles from './Home.module.css';
 
-import ScrollReveal from "scrollreveal";
-import Typed from "typed.js";
+const TECH_ROTATIONS = [-5, 4, -3, 6, -4, 3, -6, 4, -3, 5, -4, 3];
 
-import Btn from "../components/Btn";
+const PILLAR_ICONS = {
+  code: 'bx bx-code-alt',
+  shield: 'bx bx-shield-quarter',
+  data: 'bx bx-data',
+  leaf: 'bx bx-leaf',
+  lock: 'bx bx-lock-alt',
+};
 
-import styles from "./Home.module.css";
+const Home = ({ theme = 'night', onSlapSticker, onOpenStickers }) => {
+  const { t, i18n } = useTranslation();
+  const typedRef = useRef(null);
 
-const Home = () => {
-    const { t, i18n } = useTranslation();
+  const [moodIndex, setMoodIndex] = useState(0);
+  const [waterCount, setWaterCount] = useState(0);
 
-    const typedRef = useRef(null);
+  useEffect(() => {
+    if (!typedRef.current) return undefined;
+    const strings = t('home.roles', { returnObjects: true });
+    const typed = new Typed(typedRef.current, {
+      strings: Array.isArray(strings) ? strings : ['QA Engineer'],
+      typeSpeed: 42,
+      backSpeed: 28,
+      backDelay: 1500,
+      loop: true,
+    });
+    return () => typed.destroy();
+  }, [t, i18n.language]);
 
-    const scrollRevealRef = useRef(null);
+  const handleCycleMood = useCallback(() => {
+    setMoodIndex((prev) => (prev + 1) % 4);
+  }, []);
 
-    useEffect(()=>{
-        const sr = ScrollReveal({
-            distance: '100px',
-            duration: 2000,
-            delay: 10,
-        });
+  const handleSetMood = useCallback((idx) => {
+    setMoodIndex(idx);
+  }, []);
 
-        scrollRevealRef.current = sr;
+  const handleWaterMoss = useCallback(() => {
+    setWaterCount((prev) => prev + 1);
+    setMoodIndex(1);
+  }, []);
 
-        sr.reveal(`.${styles.home_conteiner}`, { origin: 'top' });
-        sr.reveal(`.${styles.home_conteiner} h1`, { origin: 'left' });
-        sr.reveal(`.${styles.social_media}`, { origin: 'left' });
+  const pillars = t('home.pillars', { returnObjects: true });
 
-        return () => {
-            if (scrollRevealRef.current) {
-                scrollRevealRef.current.destroy();
-                scrollRevealRef.current = null;
-            }
-        };
-    },  []);
+  return (
+    <section id="home" className={styles.heroSection}>
+      <div className={styles.heroGrid}>
+        {/* Left Column: Layered Vintage Cotton-Cream Paper Sheet */}
+        <div className={styles.heroPaperStack}>
+          <div className={styles.kraftBacking} aria-hidden="true" />
+          <span className={`sp-tape ${styles.heroTape}`} aria-hidden="true" />
 
-
-
-    useEffect(() => {
-        if (!typedRef.current) return;
-
-        const strings = t('home.roles', { returnObjects: true });
-
-        const typed = new Typed(typedRef.current, {
-            strings: strings,
-            typeSpeed: 40,
-            backSpeed: 100,
-            backDelay: 1000,
-            loop: true,
-            smartBackspace: false
-        });
-
-        return () => {
-            typed.destroy();
-        };
-    }, [t, i18n.language]); // Recria o efeito quando o idioma muda
-
-
-
-    return(
-
-        <section id="home" className={styles.home}>
-            <div className={styles.home_conteiner}>
-                <h3>{t('home.greeting')}</h3>
-                <h1>Higor Milani</h1>
-                <h3>{t('home.role_intro')} </h3>
-                <h3 className={styles.typedWrapper}>
-                    <span ref={typedRef} className={styles.typed_text}></span>
-                </h3>
-                <p>{t('home.description')}</p>
-
-                <div className={styles.social_media}>
-                    <a href="https://github.com/Higor-H" target="_blank" rel="noreferrer"  aria-label={t('home.links.github')}><i className='bx bxl-github' aria-hidden="true"></i></a>
-                    <a href="https://linktr.ee/Higor_Milani" target="_blank" rel="noreferrer" aria-label={t('home.links.linktree')}><i className='bx bxs-tree' aria-hidden="true"></i></a>
-                    <a href="https://www.instagram.com/higor.milani/" target="_blank" rel="noreferrer" aria-label={t('home.links.instagram')}><i className='bx bxl-instagram' aria-hidden="true"></i></a>
-                    <a href="https://www.linkedin.com/in/higor-milani/" target="_blank" rel="noreferrer"  aria-label={t('home.links.linkedin')}><i className='bx bxl-linkedin' aria-hidden="true"></i></a>
-                </div>
-
-                <Btn url={`/img/${t('home.curriculum_file')}`} text_btn={t('home.download_cv')}
-                     download={t('home.curriculum_name')}/>
-
-
+          <div className={styles.heroCopy}>
+            <div className={styles.badgeRow}>
+              <span className={styles.solarPill}>
+                <i className="bx bx-leaf" aria-hidden="true"></i>
+                <span>{t('home.badge')}</span>
+                <span className={styles.onlineDot} aria-hidden="true" />
+              </span>
+              <span className={styles.archiveCode}>FILE // 01</span>
             </div>
-            <div className={styles.home_img}>
-                <img src="/img/Home/home.svg" alt="Higor Milani Logo"/>
+
+            <p className={styles.greeting}>{t('home.greeting')}</p>
+
+            <div className={styles.nameWrap}>
+              {/* Glowing/Inked Cat Ears perched over "Milani" */}
+              <svg
+                className={styles.neonCatEars}
+                viewBox="0 0 116 42"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M10 38C13 24 18 12 23 6C28 11 36 20 43 26C52 24 64 24 73 26C80 20 88 11 93 6C98 12 103 24 106 38"
+                  stroke="#d95729"
+                  strokeWidth="3.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+
+              <h1 className={styles.nameTitle}>
+                <span className={styles.firstName}>
+                  Higor
+                  <svg
+                    className={styles.amberUnderline}
+                    viewBox="0 0 190 10"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M2 6C58 2 128 2 188 5"
+                      stroke="#d95729"
+                      strokeWidth="3.5"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                </span>{' '}
+                <span className={styles.lastName}>Milani</span>
+              </h1>
+
+              {/* Hand-drawn Burnt-Orange Sun beside name */}
+              <svg
+                className={styles.neonSun}
+                viewBox="0 0 48 48"
+                fill="none"
+                aria-hidden="true"
+              >
+                <circle cx="24" cy="24" r="9.5" stroke="#d95729" strokeWidth="2.8" />
+                <path
+                  d="M24 5V10M24 38V43M5 24H10M38 24H43M10.6 10.6L14.2 14.2M33.8 33.8L37.4 37.4M37.4 10.6L33.8 14.2M14.2 33.8L10.6 37.4"
+                  stroke="#d95729"
+                  strokeWidth="2.8"
+                  strokeLinecap="round"
+                />
+              </svg>
             </div>
-        </section>
-    )
-}
+
+            <div className={styles.terminalBox}>
+              <span className={styles.rolePrompt}>&gt; {t('home.role_intro')}:</span>
+              <div className={styles.typedRow}>
+                <span className={styles.sparkIcon} aria-hidden="true">✳</span>
+                <span ref={typedRef} className={styles.typedText} />
+              </div>
+            </div>
+
+            <div className={styles.bioText}>
+              <p>
+                {t('home.description_prefix')}
+                <strong>{t('home.description_bold1')}</strong>
+                {t('home.description_mid')}
+                <a
+                  href="https://www.atitus.edu.br/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.bioLink}
+                >
+                  {t('home.description_bold2')}
+                </a>
+                {t('home.description_suffix')}
+              </p>
+              <p>{t('home.description_p2')}</p>
+            </div>
+
+            <div className={styles.ctaRow}>
+              <a href="#portfolio" className={styles.primaryCta}>
+                <i className="bx bxs-right-arrow" aria-hidden="true"></i>
+                <span>{t('home.view_projects')}</span>
+              </a>
+
+              <a
+                href={`/img/${t('home.curriculum_file')}`}
+                download={t('home.curriculum_name')}
+                className={styles.secondaryCta}
+              >
+                <i className="bx bx-download" aria-hidden="true"></i>
+                <span>{t('home.download_cv')}</span>
+              </a>
+            </div>
+
+            <div className={styles.socialStrip}>
+              <a
+                href="https://github.com/Higor-H"
+                target="_blank"
+                rel="noreferrer"
+                aria-label={t('home.links.github')}
+                className={styles.socialLink}
+              >
+                <i className="bx bxl-github" aria-hidden="true"></i>
+                <span>GitHub</span>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/higor-milani/"
+                target="_blank"
+                rel="noreferrer"
+                aria-label={t('home.links.linkedin')}
+                className={styles.socialLink}
+              >
+                <i className="bx bxl-linkedin-square" aria-hidden="true"></i>
+                <span>LinkedIn</span>
+              </a>
+              <a
+                href="https://linktr.ee/Higor_Milani"
+                target="_blank"
+                rel="noreferrer"
+                aria-label={t('home.links.linktree')}
+                className={styles.socialLink}
+              >
+                <i className="bx bxs-tree" aria-hidden="true"></i>
+                <span>Linktree</span>
+              </a>
+              <a
+                href="https://www.instagram.com/higor.milani/"
+                target="_blank"
+                rel="noreferrer"
+                aria-label={t('home.links.instagram')}
+                className={styles.socialLink}
+              >
+                <i className="bx bxl-instagram" aria-hidden="true"></i>
+                <span>Instagram</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Column: Interactive 3D Low-Poly CRT-Bot Diorama */}
+        <div className={styles.stationVisual}>
+          <div className={styles.stationBanner}>
+            <span className={styles.bannerCmd}>
+              <span className={styles.cmdCaret}>&gt;</span> {t('home.station_banner')}
+            </span>
+            <div className={styles.bannerRight}>
+              <span className={styles.statusDots} aria-hidden="true">
+                <i className={styles.dotGreen} />
+                <i className={styles.dotAmber} />
+                <i className={styles.dotGold} />
+              </span>
+            </div>
+          </div>
+
+          <div className={styles.visualStage}>
+            <div className={styles.stageDecalTopLeft}>
+              <DieCutSticker
+                id="hello-higor"
+                size="md"
+                rotate={-8}
+                interactive
+                onClick={() => onSlapSticker && onSlapSticker('hello-higor')}
+              />
+            </div>
+            <div className={styles.stageDecalRight}>
+              <DieCutSticker
+                id="bang-bang"
+                size="sm"
+                rotate={11}
+                interactive
+                onClick={() => onSlapSticker && onSlapSticker('bang-bang')}
+              />
+            </div>
+            <div className={styles.threeWrap}>
+              <SolarpunkScene
+                moodIndex={moodIndex}
+                waterCount={waterCount}
+                theme={theme}
+                onBotClick={handleCycleMood}
+              />
+            </div>
+            <div className={styles.circuitEdgeAccent} aria-hidden="true" />
+          </div>
+
+          <BotTerminal
+            moodIndex={moodIndex}
+            waterCount={waterCount}
+            onSetMood={handleSetMood}
+            onCycleMood={handleCycleMood}
+            onWaterMoss={handleWaterMoss}
+          />
+        </div>
+      </div>
+
+      {/* Bottom 4-Column Capability Strip */}
+      {Array.isArray(pillars) && (
+        <div className={styles.pillarsBar}>
+          {pillars.map((item, idx) => (
+            <div key={item.title} className={styles.pillarItem}>
+              <span
+                className={`${styles.pillarIcon} ${idx === 0 ? styles.pillarIconAmber : styles.pillarIconEmerald}`}
+                aria-hidden="true"
+              >
+                <i className={PILLAR_ICONS[item.icon] || 'bx bx-chip'}></i>
+              </span>
+              <div className={styles.pillarText}>
+                <h3>{item.title}</h3>
+                <p>{item.subtitle}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* Tech Stack Street-Graffiti Sticker Wall */}
+      <div className={styles.techStickerWall}>
+        <div className={styles.wallHeader}>
+          <span className={styles.wallTitle}>
+            <i className="bx bxs-sticker" aria-hidden="true"></i>
+            {t('home.tech_stickers_title')}
+          </span>
+          {onOpenStickers && (
+            <button type="button" onClick={onOpenStickers} className={styles.openPackBtn}>
+              <i className="bx bx-collection" aria-hidden="true"></i>
+              <span>{t('home.open_sticker_pack')}</span>
+            </button>
+          )}
+        </div>
+
+        <div className={styles.stickerStrip}>
+          {TECH_STICKER_IDS.map((id, idx) => (
+            <DieCutSticker
+              key={id}
+              id={id}
+              size="sm"
+              rotate={TECH_ROTATIONS[idx % TECH_ROTATIONS.length]}
+              interactive
+              onClick={() => onSlapSticker && onSlapSticker(id)}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
 
 export default Home;

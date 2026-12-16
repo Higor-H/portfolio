@@ -1,38 +1,170 @@
-.contato{
-    background-image: url('/site-assets/Contato/background.svg');
-    background-position: bottom;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    background-size: cover;
+.contactSection {
+  padding-bottom: 4.2rem;
 }
 
-.contato h2{
-    margin-bottom: 3rem;
+.postalStation {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.02fr 0.98fr;
+  gap: 2.2rem;
+  align-items: center;
+  background-color: var(--paper-cream);
+  background-image: radial-gradient(rgba(90, 72, 48, 0.08) 1px, transparent 1px);
+  background-size: 13px 13px;
+  color: var(--paper-ink);
+  border-radius: 4px;
+  padding: clamp(1.5rem, 3.5vw, 2.6rem);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.5);
 }
 
-.contato p{
-    font-size: 1.6rem;
-    padding: 50px 17%;
+.leftTape {
+  top: -11px;
+  right: 56px;
+  transform: rotate(3deg);
 }
 
-
-.contato_conteiner{
-    display: flex;
-    align-content: space-around;
-    justify-content: space-evenly;
-    align-items: center;
-    flex-wrap: nowrap;
-    flex-direction: row;
+.stationVisual {
+  position: relative;
+  background: #f7f3eb;
+  padding: 0.55rem;
+  border-radius: 3px;
+  border: 1.5px solid #292524;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25);
+  transform: rotate(-1deg);
 }
 
-.contato_conteiner a{
-    font-size: 2rem;
-    border: 2px solid;
-    padding: 11px 20px;
+.stationVisual img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 2px;
 }
 
-.contato_conteiner a:hover{
-    color: var(--bg-color);
-    background-color: var(--main-color);
-    border-color: var(--main-color);
+.botSticker {
+  position: absolute;
+  top: -18px;
+  left: -14px;
+}
+
+.gearSticker {
+  position: absolute;
+  bottom: -18px;
+  right: -12px;
+}
+
+.stationContent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Override SectionHeader text colors for crisp contrast on cream paper */
+.stationContent :global(h2) {
+  color: var(--paper-ink);
+}
+
+.stationContent :global(p) {
+  color: var(--paper-ink-body);
+}
+
+.openSignal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.34rem 0.85rem;
+  background: var(--paper-sage);
+  color: var(--paper-ink);
+  font-family: var(--font-pixel);
+  font-size: 0.64rem;
+  font-weight: 700;
+  margin-bottom: 0.9rem;
+  clip-path: polygon(2% 0%, 98% 4%, 100% 52%, 97% 98%, 1% 96%, 0% 48%);
+}
+
+.signalLed {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3d6b56;
+}
+
+.stationContent :global(div) {
+  margin-bottom: 0.85rem;
+}
+
+.contactText {
+  font-size: 1.02rem;
+  line-height: 1.66;
+  color: var(--paper-ink-body);
+  margin-bottom: 1.45rem;
+}
+
+.actionButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  width: 100%;
+  margin-bottom: 0.95rem;
+}
+
+.linkedinBtn,
+.emailBtn {
+  flex: 1;
+  min-width: 190px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.25rem;
+  border-radius: 4px;
+  border: 1.5px solid #1c1917;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.96rem;
+  box-shadow: 3px 3px 0 #1c1917;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.linkedinBtn {
+  background: #1f1d1b;
+  color: #f7f3eb;
+}
+
+.emailBtn {
+  background: #d95729;
+  color: #f7f3eb;
+}
+
+.linkedinBtn:hover,
+.emailBtn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 #1c1917;
+}
+
+.copyStrip {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.65rem 1rem;
+  border-radius: 4px;
+  border: 1.5px dashed #44403c;
+  background: var(--paper-kraft);
+  color: var(--paper-ink);
+  font-family: var(--font-pixel);
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.copyStrip:hover {
+  background: var(--paper-sage);
+}
+
+@media (max-width: 920px) {
+  .postalStation {
+    grid-template-columns: 1fr;
+  }
 }
