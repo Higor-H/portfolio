@@ -32,7 +32,7 @@ const Contato = () => {
             loading="lazy"
           />
           <DieCutSticker id="crt-buddy" rotate={-7} className={styles.botSticker} />
-          <DieCutSticker id="bio-gear" rotate={9} className={styles.gearSticker} />
+          <DieCutSticker id="duck-debugger" rotate={9} className={styles.gearSticker} />
         </div>
 
         <div className={styles.stationContent}>

@@ -158,7 +158,7 @@ function Timeline() {
           />
           <DieCutSticker id="databricks" size="sm" rotate={6} className={styles.databricksSticker} />
           <DieCutSticker id="postgres" size="sm" rotate={-7} className={styles.postgresSticker} />
-          <DieCutSticker id="aqua-fish" size="sm" rotate={-8} className={styles.fishSticker} />
+          <DieCutSticker id="git" size="sm" rotate={-8} className={styles.fishSticker} />
         </div>
 
         <div className={styles.consoleControls}>
