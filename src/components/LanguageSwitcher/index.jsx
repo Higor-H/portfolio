@@ -15,15 +15,15 @@ const LanguageSwitcher = () => {
       // Ignore storage restrictions
     }
     await i18n.changeLanguage(lang);
-    const currentPath = location.pathname.replace(/^\/(pt|en)/, '');
-    navigate(`/${lang}${currentPath}`);
+    const rest = location.pathname.replace(/^\/(pt-br|pt|en)(?=\/|$)/i, '');
+    navigate(`/${lang}${rest}${location.hash || ''}`);
   };
 
   return (
     <div className={styles.languageSwitcher} role="group" aria-label="Language Switcher">
       <button
         type="button"
-        onClick={() => changeLanguage('pt')}
+        onClick={() => changeLanguage('pt-BR')}
         className={!isEn ? styles.active : ''}
       >
         PT

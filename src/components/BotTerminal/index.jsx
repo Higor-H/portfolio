@@ -414,9 +414,7 @@ const BotTerminal = ({
     {
       id: 1,
       type: 'muted',
-      text: isEn
-        ? 'HM-OS v3.0 tty1 — Type "help" for Linux & CRT-Bot commands.'
-        : 'HM-OS v3.0 tty1 — Digite "help" para ver os comandos Linux e do CRT-Bot.',
+      isWelcome: true,
     },
   ]);
 
@@ -1087,6 +1085,10 @@ const BotTerminal = ({
                   </div>
                 </div>
               </div>
+            ) : line.isWelcome ? (
+              isEn
+                ? 'HM-OS v3.0 tty1 — Type "help" for Linux & CRT-Bot commands.'
+                : 'HM-OS v3.0 tty1 — Digite "help" para ver os comandos Linux e do CRT-Bot.'
             ) : (
               line.text
             )}

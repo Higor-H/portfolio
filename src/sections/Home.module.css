@@ -185,7 +185,7 @@
 }
 
 .typedRow {
-  min-height: 1.95rem;
+  min-height: 1.85rem;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -194,13 +194,14 @@
 .sparkIcon {
   color: #d95729;
   font-size: 1rem;
+  flex-shrink: 0;
 }
 
 .typedText {
   font-family: var(--font-pixel);
-  font-size: clamp(1.08rem, 1.85vw, 1.38rem);
+  font-size: clamp(0.88rem, 1.32vw, 1.12rem);
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.25;
   color: #fbbf24;
   letter-spacing: -0.01em;
 }
@@ -593,6 +594,10 @@
 }
 
 @media (max-width: 600px) {
+  .typedRow {
+    min-height: 2.85rem;
+  }
+
   .pillarsBar {
     grid-template-columns: 1fr;
   }
