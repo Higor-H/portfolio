@@ -8,6 +8,8 @@
   position: relative;
   max-width: 1320px;
   margin: 0 auto;
+  isolation: isolate;
+  transform: translateZ(0);
   background-color: #1e2022;
   background-image:
     radial-gradient(rgba(235, 227, 210, 0.055) 1px, transparent 1px),

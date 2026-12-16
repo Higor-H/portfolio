@@ -1,6 +1,6 @@
 html {
   font-size: 16px;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -12,10 +12,9 @@ body {
     linear-gradient(180deg, var(--bg-sky-top) 0%, var(--bg-sky-mid) 50%, var(--bg-color) 100%);
   background-size: 14px 14px, 19px 19px, 100% 100%;
   background-position: 0 0, 7px 9px, 0 0;
-  background-attachment: scroll, scroll, fixed;
   color: var(--ink-body);
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
   transition: background-color 0.35s ease, color 0.35s ease;
 }
 
